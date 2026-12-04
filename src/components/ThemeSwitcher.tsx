@@ -10,7 +10,7 @@ const LONG_PRESS_MS = 550;
 const MOVE_TOLERANCE = 10;
 
 export const THEMES = [
-  { id: 'rose', name: 'Aktuell', swatch: ['#8B5A6B', '#C9A2AD', '#F5E6E8'] },
+  { id: 'rose', name: 'Aktuell', swatch: ['#33789E', '#C9A2AD', '#A8656A'] },
   { id: 'logo', name: 'Logo-Farben', swatch: ['#086183', '#98BDCB', '#DCEBF1'] },
   { id: 'sand', name: 'Sand', swatch: ['#7F6D5E', '#C9BDB0', '#F0EBE4'] },
   { id: 'beige', name: 'Beige', swatch: ['#94806A', '#DCCFBD', '#F6EFE4'] },

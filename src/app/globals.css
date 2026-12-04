@@ -4,15 +4,15 @@
   --background: #ffffff;
   --foreground: #1a1a2e;
 
-  /* Farbschema "Aktuell" (Rosé) - Standard */
-  --brand: #8B5A6B;
-  --brand-dark: #6B4453;
+  /* Farbschema "Aktuell" - Standard */
+  --brand: #33789E;
+  --brand-dark: #074654;
   --brand-light: #C9A2AD;
-  --brand-soft: #F5E6E8;
+  --brand-soft: #A8656A;
   --brand-cream: #FDF8F5;
-  --brand-gold: #D4B896;
-  --brand-rgb: 139 90 107;
-  --brand-dark-rgb: 107 68 83;
+  --brand-gold: #156091;
+  --brand-rgb: 51 120 158;
+  --brand-dark-rgb: 7 70 84;
 
   --primary: var(--brand);
   --primary-light: var(--brand-light);
@@ -274,7 +274,14 @@ body {
   background: linear-gradient(to bottom, rgb(0 0 0 / 0.2) 0%, rgb(0 0 0 / 0.4) 100%);
 }
 
-/* Eigenes Farbschema ("Individuell"): Farbfilter über dem Video */
+/* Farbfilter über dem Video: Standard und eigenes Schema ("Individuell") */
+:root:not([data-theme]) {
+  --video: #6B4453;
+  --video-rgb: 107 68 83;
+  --video-a: 0.45;
+}
+
+:root:not([data-theme]) .video-overlay,
 [data-theme="custom"] .video-overlay {
   background: linear-gradient(
     to bottom,
