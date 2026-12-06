@@ -31,12 +31,12 @@ import LiveView from "@/components/LiveView";
 import { KarteNachKlick, FilmNachKlick } from "@/components/KlickInhalt";
 import content from "@/data/content.json";
 import instagram from "@/data/instagram.json";
+import HeroVideo from "@/components/HeroVideo";
 import { BASE_PATH, LOGO, asset, kontakt, links } from "@/lib/site";
 import { LANGUAGES, LOCALES, useI18n } from "@/i18n/I18nProvider";
 import type { LangCode } from "@/i18n/translations";
 
 const PEXELS_IMAGES = {
-  heroVideo: `${BASE_PATH}/4314408-hd_1920_1080_24fps (1).mp4`,
   about: `${BASE_PATH}/Hebammen Bilder/Gruppe.avif`,
 };
 
@@ -405,17 +405,7 @@ useEffect(() => {
         <section id="home" className="relative min-h-[100svh] flex items-center justify-center overflow-hidden pt-28 pb-32 sm:pb-36">
           {/* Video Background */}
           <div className="absolute inset-0 z-0">
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              // Ausschnitt so gewählt, dass der Venenzugang am linken Bildrand nicht zu sehen ist
-              className="w-full h-full object-cover object-[72%_50%] md:object-center md:scale-[1.4] md:origin-right"
-            >
-              <source src={PEXELS_IMAGES.heroVideo} type="video/mp4" />
-            </video>
+            <HeroVideo />
             <div className="video-overlay" />
           </div>
 

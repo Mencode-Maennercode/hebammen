@@ -290,6 +290,14 @@ body {
   );
 }
 
+/* Video-Filter "Schwarzweiß": Video grau, nur neutrale Abdunkelung */
+[data-vfilter="bw"] .hero-video {
+  filter: grayscale(1);
+}
+[data-vfilter="bw"] .video-overlay {
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0.2) 0%, rgb(0 0 0 / 0.45) 100%) !important;
+}
+
 /* Helligkeitsregler im Farbkreis */
 .color-range {
   -webkit-appearance: none;

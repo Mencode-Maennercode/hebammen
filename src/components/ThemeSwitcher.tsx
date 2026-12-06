@@ -1,111 +1,35 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Check, Palette, SlidersHorizontal, Trash2, X } from 'lucide-react';
+import { Check, Palette, X } from 'lucide-react';
 import { useI18n } from '@/i18n/I18nProvider';
-import ColorWheel, { hexToRgb, isHex } from './ColorWheel';
+import { VIDEOS, VIDEO_EVENT, VIDEO_KEY, readVideo } from './HeroVideo';
 
 const STORAGE_KEY = 'hebammen-theme';
+const VFILTER_KEY = 'hebammen-vfilter';
 const LONG_PRESS_MS = 550;
 const MOVE_TOLERANCE = 10;
 
 export const THEMES = [
   { id: 'rose', name: 'Aktuell', swatch: ['#33789E', '#C9A2AD', '#A8656A'] },
+  { id: 'petrolsand', name: 'Petrol', swatch: ['#0E5A6B', '#C9A872', '#F1E8D8'] },
   { id: 'logo', name: 'Logo-Farben', swatch: ['#086183', '#98BDCB', '#DCEBF1'] },
+] as const;
+
+// Ausgeblendete Schemata: CSS bleibt in globals.css erhalten.
+// Zurueckholen: Eintrag in THEMES verschieben. Per ?theme=sand etc. weiterhin aufrufbar.
+export const ARCHIVED_THEMES = [
   { id: 'sand', name: 'Sand', swatch: ['#7F6D5E', '#C9BDB0', '#F0EBE4'] },
   { id: 'beige', name: 'Beige', swatch: ['#94806A', '#DCCFBD', '#F6EFE4'] },
   { id: 'champagner', name: 'Champagner', swatch: ['#B39B72', '#E9DDC3', '#FBF5E6'] },
-  { id: 'petrolsand', name: 'Petrol & Sand', swatch: ['#0E5A6B', '#C9A872', '#F1E8D8'] },
 ] as const;
 
-type ThemeId = (typeof THEMES)[number]['id'] | 'custom';
-
-/* ---------- Eigenes Farbschema ---------- */
-const CUSTOM_KEY = 'hebammen-custom';
-const SAVED_KEY = 'hebammen-schemes';
-
-const FIELDS = [
-  { key: '--brand', label: 'Hauptfarbe' },
-  { key: '--brand-dark', label: 'Dunkel' },
-  { key: '--brand-light', label: 'Hell' },
-  { key: '--brand-soft', label: 'Fläche' },
-  { key: '--brand-cream', label: 'Hintergrund' },
-  { key: '--brand-gold', label: 'Akzent' },
-  { key: '--foreground', label: 'Text' },
-  { key: '--video', label: 'Video' },
-] as const;
-
-type FieldKey = (typeof FIELDS)[number]['key'];
-type Colors = Record<FieldKey, string> & { videoStrength: number };
-type Saved = { id: string; name: string; colors: Colors };
-
-const rgbVar = (hex: string) => hexToRgb(hex).join(' ');
-
-// Alle CSS-Variablen des eigenen Schemas (layout.tsx setzt sie vor dem ersten Rendern)
-function cssVars(c: Colors): Record<string, string> {
-  const vars: Record<string, string> = {};
-  FIELDS.forEach((f) => (vars[f.key] = c[f.key]));
-  vars['--brand-rgb'] = rgbVar(c['--brand']);
-  vars['--brand-dark-rgb'] = rgbVar(c['--brand-dark']);
-  vars['--video-rgb'] = rgbVar(c['--video']);
-  vars['--video-a'] = String(c.videoStrength / 100);
-  return vars;
-}
-
-const CUSTOM_VAR_NAMES = [
-  ...FIELDS.map((f) => f.key),
-  '--brand-rgb',
-  '--brand-dark-rgb',
-  '--video-rgb',
-  '--video-a',
-];
-
-function setCustomVars(c: Colors | null) {
-  const root = document.documentElement;
-  CUSTOM_VAR_NAMES.forEach((k) => root.style.removeProperty(k));
-  if (c) Object.entries(cssVars(c)).forEach(([k, v]) => root.style.setProperty(k, v));
-}
-
-function load<T>(key: string): T | null {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? (JSON.parse(raw) as T) : null;
-  } catch {
-    return null;
-  }
-}
-
-function storeCustom(c: Colors) {
-  try {
-    localStorage.setItem(CUSTOM_KEY, JSON.stringify(c));
-    localStorage.setItem(CUSTOM_KEY + '-vars', JSON.stringify(cssVars(c)));
-  } catch {}
-}
-
-// Startwerte = die gerade sichtbaren Farben
-function currentColors(): Colors {
-  const cs = getComputedStyle(document.documentElement);
-  const read = (k: string, fb: string) => {
-    const v = cs.getPropertyValue(k).trim().toUpperCase();
-    return isHex(v) ? v : fb;
-  };
-  const c = Object.fromEntries(FIELDS.map((f) => [f.key, read(f.key, "#1A1A2E")])) as unknown as Colors;
-  c['--video'] = read('--video', c['--brand-dark']);
-  c.videoStrength = 45;
-  return c;
-}
-
-const sameColors = (a: Colors, b: Colors) => JSON.stringify(a) === JSON.stringify(b);
+type ThemeId = (typeof THEMES)[number]['id'] | (typeof ARCHIVED_THEMES)[number]['id'];
+const ALL_IDS: string[] = [...THEMES, ...ARCHIVED_THEMES].map((x) => x.id);
 
 function applyTheme(id: ThemeId) {
   const root = document.documentElement;
   const set = () => {
-    if (id === 'custom') {
-      setCustomVars(load<Colors>(CUSTOM_KEY) ?? currentColors());
-      root.setAttribute('data-theme', 'custom');
-      return;
-    }
-    setCustomVars(null);
     if (id === 'rose') root.removeAttribute('data-theme');
     else root.setAttribute('data-theme', id);
   };
@@ -123,7 +47,7 @@ function applyTheme(id: ThemeId) {
 
 function readTheme(): ThemeId {
   const attr = document.documentElement.getAttribute('data-theme');
-  return attr === 'custom' || THEMES.some((t) => t.id === attr) ? (attr as ThemeId) : 'rose';
+  return attr && ALL_IDS.includes(attr) ? (attr as ThemeId) : 'rose';
 }
 
 export default function ThemeSwitcher() {
@@ -135,17 +59,13 @@ export default function ThemeSwitcher() {
   const [isTouch, setIsTouch] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const suppressClickUntil = useRef(0);
-  const [editing, setEditing] = useState(false);
-  const [custom, setCustom] = useState<Colors | null>(null);
-  const [field, setField] = useState<FieldKey>('--brand');
-  const [hexDraft, setHexDraft] = useState('');
-  const [saved, setSaved] = useState<Saved[]>([]);
-  const [saveName, setSaveName] = useState('');
+  const [bw, setBw] = useState(false);
+  const [video, setVideo] = useState(0);
 
   const openAt = useCallback((x: number, y: number) => {
     setTheme(readTheme());
-    setSaved(load<Saved[]>(SAVED_KEY) ?? []);
-    setCustom(load<Colors>(CUSTOM_KEY));
+    setBw(document.documentElement.getAttribute('data-vfilter') === 'bw');
+    setVideo(readVideo());
     setPos({ x, y });
     setOpen(true);
     setShowHint(false);
@@ -156,7 +76,7 @@ export default function ThemeSwitcher() {
     const touch = window.matchMedia('(pointer: coarse)').matches;
     setIsTouch(touch);
     const q = new URLSearchParams(window.location.search).get('theme');
-    if (q && THEMES.some((th) => th.id === q)) {
+    if (q && ALL_IDS.includes(q)) {
       applyTheme(q as ThemeId);
     }
     setTheme(readTheme());
@@ -277,62 +197,28 @@ export default function ThemeSwitcher() {
     const left = Math.max(12, Math.min(pos.x, window.innerWidth - w - 12));
     const top = Math.max(12, Math.min(pos.y, window.innerHeight - h - 12));
     setStyle({ left, top, width: w });
-  }, [open, pos, editing]);
+  }, [open, pos]);
 
   const choose = (id: ThemeId) => {
     applyTheme(id);
     setTheme(id);
-    setEditing(false);
   };
 
-  // Jede Aenderung sofort sichtbar, ohne Bestaetigen
-  const updateCustom = (c: Colors) => {
-    setCustom(c);
-    storeCustom(c);
-    setCustomVars(c);
-    document.documentElement.setAttribute('data-theme', 'custom');
-    setTheme('custom');
+  const chooseFilter = (isBw: boolean) => {
+    setBw(isBw);
+    if (isBw) document.documentElement.setAttribute('data-vfilter', 'bw');
+    else document.documentElement.removeAttribute('data-vfilter');
     try {
-      localStorage.setItem(STORAGE_KEY, 'custom');
+      localStorage.setItem(VFILTER_KEY, isBw ? 'bw' : 'color');
     } catch {}
   };
 
-  const startEditing = () => {
-    if (editing) return setEditing(false);
-    const base = theme === 'custom' && custom ? custom : currentColors();
-    updateCustom(base);
-    setHexDraft(base[field]);
-    setEditing(true);
-  };
-
-  const selectField = (k: FieldKey) => {
-    setField(k);
-    if (custom) setHexDraft(custom[k]);
-  };
-
-  const setColor = (hex: string) => {
-    if (!custom) return;
-    setHexDraft(hex);
-    updateCustom({ ...custom, [field]: hex });
-  };
-
-  const persistSaved = (list: Saved[]) => {
-    setSaved(list);
+  const chooseVideo = (i: number) => {
+    setVideo(i);
     try {
-      localStorage.setItem(SAVED_KEY, JSON.stringify(list));
+      localStorage.setItem(VIDEO_KEY, String(i));
     } catch {}
-  };
-
-  const saveScheme = () => {
-    if (!custom) return;
-    const name = saveName.trim() || `Variante ${saved.length + 1}`;
-    persistSaved([...saved, { id: Date.now().toString(36), name, colors: custom }]);
-    setSaveName('');
-  };
-
-  const chooseSaved = (sv: Saved) => {
-    updateCustom(sv.colors);
-    setHexDraft(sv.colors[field]);
+    window.dispatchEvent(new Event(VIDEO_EVENT));
   };
 
   return (
@@ -398,125 +284,53 @@ export default function ThemeSwitcher() {
                   </button>
                 );
               })}
-              {saved.map((sv) => {
-                const active = theme === 'custom' && !!custom && sameColors(custom, sv.colors);
-                return (
-                  <div
-                    key={sv.id}
-                    className={`flex items-center gap-2 rounded-2xl px-2.5 py-2.5 transition-colors ${
-                      active ? 'bg-gray-100 ring-1 ring-gray-300' : 'hover:bg-gray-50'
-                    }`}
-                  >
-                    <button type="button" onClick={() => chooseSaved(sv)} className="flex min-w-0 flex-1 items-center gap-2.5 text-left">
-                      <span className="flex shrink-0 -space-x-2">
-                        {[sv.colors['--brand'], sv.colors['--brand-light'], sv.colors['--brand-soft']].map((c, i) => (
-                          <span key={i} className="h-6 w-6 rounded-full border-2 border-white shadow" style={{ background: c }} />
-                        ))}
-                      </span>
-                      <span className="min-w-0 flex-1 truncate text-sm font-semibold leading-tight">{sv.name}</span>
-                    </button>
-                    <button
-                      type="button"
-                      aria-label={`${sv.name} löschen`}
-                      onClick={() => persistSaved(saved.filter((x) => x.id !== sv.id))}
-                      className="shrink-0 rounded-full p-1 text-gray-400 hover:bg-gray-200 hover:text-gray-700"
-                    >
-                      <Trash2 size={14} />
-                    </button>
-                  </div>
-                );
-              })}
           </div>
 
-          <button
-            type="button"
-            onClick={startEditing}
-            aria-expanded={editing}
-            className={`mx-1 mb-1 flex w-[calc(100%-0.5rem)] items-center gap-2 rounded-2xl px-3 py-2.5 text-sm font-semibold transition-colors ${
-              editing || theme === 'custom' ? 'bg-gray-900 text-white' : 'bg-gray-100 hover:bg-gray-200'
-            }`}
-          >
-            <SlidersHorizontal size={16} />
-            Individuell
-            {theme === 'custom' && !editing && <Check size={16} className="ml-auto" />}
-          </button>
-
-          {editing && custom && (
-            <div className="mx-1 mb-1 rounded-2xl bg-gray-50 p-3">
-              <div className="grid grid-cols-2 gap-1">
-                {FIELDS.map((f) => (
-                  <button
-                    key={f.key}
-                    type="button"
-                    onClick={() => selectField(f.key)}
-                    className={`flex items-center gap-2 rounded-xl px-2 py-1.5 text-left transition-colors ${
-                      field === f.key ? 'bg-white shadow ring-1 ring-gray-300' : 'hover:bg-white/70'
-                    }`}
-                  >
-                    <span className="h-5 w-5 shrink-0 rounded-full border border-black/10" style={{ background: custom[f.key] }} />
-                    <span className="min-w-0 leading-tight">
-                      <span className="block truncate text-xs font-semibold">{f.label}</span>
-                      <span className="block font-mono text-[11px] text-gray-500">{custom[f.key]}</span>
-                    </span>
-                  </button>
-                ))}
-              </div>
-
-              <div className="mt-3">
-                <ColorWheel value={custom[field]} onChange={setColor} />
-                <div className="mt-2 flex items-center gap-2">
-                  <span className="text-xs font-semibold text-gray-500">Hex</span>
-                  <input
-                    value={hexDraft}
-                    onChange={(e) => {
-                      let v = e.target.value.trim().toUpperCase();
-                      if (v && !v.startsWith('#')) v = '#' + v;
-                      setHexDraft(v);
-                      if (isHex(v)) updateCustom({ ...custom, [field]: v });
-                    }}
-                    onFocus={(e) => e.target.select()}
-                    maxLength={7}
-                    spellCheck={false}
-                    className="w-full rounded-lg border border-gray-300 bg-white px-2 py-1 font-mono text-sm uppercase"
-                  />
-                </div>
-                {field === '--video' && (
-                  <label className="mt-3 block">
-                    <span className="flex justify-between text-xs font-semibold text-gray-500">
-                      Stärke des Farbfilters <span>{custom.videoStrength} %</span>
-                    </span>
-                    <input
-                      type="range"
-                      min={0}
-                      max={90}
-                      value={custom.videoStrength}
-                      onChange={(e) => updateCustom({ ...custom, videoStrength: +e.target.value })}
-                      className="mt-1 w-full accent-gray-900"
-                    />
-                  </label>
-                )}
-              </div>
-
-              <form
-                className="mt-3 flex gap-2 border-t border-gray-200 pt-3"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  saveScheme();
-                }}
+          <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-gray-500">
+            {t("Video-Filter")}
+          </p>
+          <div className="grid grid-cols-2 gap-1.5 px-1 pb-1">
+            {[
+              { bw: false, label: 'Farbfilter' },
+              { bw: true, label: 'Schwarzweiß' },
+            ].map((o) => (
+              <button
+                key={o.label}
+                type="button"
+                role="menuitemradio"
+                aria-checked={bw === o.bw}
+                onClick={() => chooseFilter(o.bw)}
+                className={`flex items-center justify-between rounded-2xl px-3 py-2.5 text-sm font-semibold transition-colors ${
+                  bw === o.bw ? 'bg-gray-100 ring-1 ring-gray-300' : 'hover:bg-gray-50'
+                }`}
               >
-                <input
-                  value={saveName}
-                  onChange={(e) => setSaveName(e.target.value)}
-                  placeholder={`Variante ${saved.length + 1}`}
-                  aria-label="Name des Farbschemas"
-                  className="min-w-0 flex-1 rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-sm"
-                />
-                <button type="submit" className="rounded-lg bg-gray-900 px-3 py-1.5 text-sm font-semibold text-white">
-                  Speichern
-                </button>
-              </form>
-            </div>
-          )}
+                {t(o.label)}
+                {bw === o.bw && <Check size={16} />}
+              </button>
+            ))}
+          </div>
+
+          <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-gray-500">
+            {t("Video ändern")}
+          </p>
+          <div className="grid grid-cols-5 gap-1.5 px-1 pb-1">
+            {VIDEOS.map((src, i) => (
+              <button
+                key={src}
+                type="button"
+                role="menuitemradio"
+                aria-checked={video === i}
+                aria-label={`Video ${i + 1}`}
+                onClick={() => chooseVideo(i)}
+                className={`relative aspect-video overflow-hidden rounded-xl bg-gray-200 ${
+                  video === i ? 'ring-2 ring-gray-900' : 'opacity-80 hover:opacity-100'
+                }`}
+              >
+                <video src={`${src}#t=1`} muted playsInline preload="metadata" className="h-full w-full object-cover" />
+                <span className="absolute bottom-0.5 right-1 text-[10px] font-bold text-white drop-shadow">{i + 1}</span>
+              </button>
+            ))}
+          </div>
         </div>
       )}
     </>
