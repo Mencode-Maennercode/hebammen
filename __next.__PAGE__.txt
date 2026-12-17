@@ -1,9 +1,9 @@
 1:"$Sreact.fragment"
 2:I[47257,["/hebammen/_next/static/chunks/ff1a16fafef87110.js","/hebammen/_next/static/chunks/7340adf74ff47ec0.js"],"ClientPageRoot"]
-3:I[52683,["/hebammen/_next/static/chunks/240461da8f3815e6.js","/hebammen/_next/static/chunks/6d16923dac404024.js","/hebammen/_next/static/chunks/2e472638feafe13a.js","/hebammen/_next/static/chunks/93544d357705a55c.js","/hebammen/_next/static/chunks/a24322c607eb278e.js"],"default"]
+3:I[52683,["/hebammen/_next/static/chunks/240461da8f3815e6.js","/hebammen/_next/static/chunks/b469a2a3fc38d1ad.js","/hebammen/_next/static/chunks/2e472638feafe13a.js","/hebammen/_next/static/chunks/efcb61fc44d86f1b.js","/hebammen/_next/static/chunks/a24322c607eb278e.js"],"default"]
 6:I[97367,["/hebammen/_next/static/chunks/ff1a16fafef87110.js","/hebammen/_next/static/chunks/7340adf74ff47ec0.js"],"OutletBoundary"]
 7:"$Sreact.suspense"
-0:{"buildId":"SDVw-8yL_huylJBxcAsR_","rsc":["$","$1","c",{"children":[["$","$L2",null,{"Component":"$3","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@4","$@5"]}}],[["$","script","script-0",{"src":"/hebammen/_next/static/chunks/93544d357705a55c.js","async":true}],["$","script","script-1",{"src":"/hebammen/_next/static/chunks/a24322c607eb278e.js","async":true}]],["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"loading":null,"isPartial":false}
+0:{"buildId":"GwBEso7uWBSLUaEuYE0qp","rsc":["$","$1","c",{"children":[["$","$L2",null,{"Component":"$3","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@4","$@5"]}}],[["$","script","script-0",{"src":"/hebammen/_next/static/chunks/efcb61fc44d86f1b.js","async":true}],["$","script","script-1",{"src":"/hebammen/_next/static/chunks/a24322c607eb278e.js","async":true}]],["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"loading":null,"isPartial":false}
 4:{}
 5:{}
 8:null
