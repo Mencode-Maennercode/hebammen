@@ -66,22 +66,26 @@ export function CookieBanner() {
   if (!sichtbar) return null;
 
   const knopf =
-    'flex-1 rounded-full border-2 border-brand px-4 py-2.5 text-sm font-semibold transition-colors bg-white text-brand hover:bg-brand hover:text-white';
+    'min-h-11 rounded-full border-2 border-brand px-4 py-2 text-sm font-semibold transition-colors bg-white text-brand hover:bg-brand hover:text-white lg:min-w-36';
   return (
     <section
       aria-label={t('Cookie-Einstellungen')}
-      className="fixed inset-x-3 bottom-3 z-[60] rounded-2xl border border-black/5 bg-white p-5 shadow-2xl sm:start-4 sm:end-auto sm:bottom-4 sm:max-w-md"
+      className="fixed inset-x-0 bottom-0 z-[60] max-h-[85dvh] overflow-y-auto rounded-t-3xl border-t border-black/5 bg-white shadow-[0_-8px_30px_rgba(0,0,0,0.12)] lg:rounded-none"
     >
-      <p className="font-semibold text-gray-900">{t('Karte und Film direkt anzeigen?')}</p>
-      <p className="mt-2 text-sm leading-relaxed text-gray-600">
-        {t('Wenn Sie akzeptieren, laden wir Google Maps und YouTube automatisch. Dabei werden Daten wie Ihre IP-Adresse an Google (auch in die USA) übertragen und Cookies können gesetzt werden. Sie können Ihre Wahl jederzeit über „Cookie-Einstellungen“ ändern.')}{' '}
-        <a href={`${BASE_PATH}/datenschutz/`} className="text-brand underline underline-offset-2">
-          {t('Mehr dazu')}
-        </a>
-      </p>
-      <div className="mt-4 flex gap-3">
-        <button type="button" className={knopf} onClick={() => setzen('nein')}>{t('Ablehnen')}</button>
-        <button type="button" className={knopf} onClick={() => setzen('ja')}>{t('Akzeptieren')}</button>
+      <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-8 lg:flex-row lg:items-center lg:gap-10">
+        <div className="min-w-0 lg:flex-1">
+          <p className="font-semibold text-gray-900">{t('Karte und Film direkt anzeigen?')}</p>
+          <p className="mt-1.5 text-[13px] leading-relaxed text-gray-600 sm:text-sm">
+            {t('Wenn Sie akzeptieren, laden wir Google Maps und YouTube automatisch. Dabei werden Daten wie Ihre IP-Adresse an Google (auch in die USA) übertragen und Cookies können gesetzt werden. Sie können Ihre Wahl jederzeit über „Cookie-Einstellungen“ ändern.')}{' '}
+            <a href={`${BASE_PATH}/datenschutz/`} className="text-brand underline underline-offset-2">
+              {t('Mehr dazu')}
+            </a>
+          </p>
+        </div>
+        <div className="grid grid-cols-2 gap-3 sm:mx-auto sm:w-full sm:max-w-md lg:mx-0 lg:w-auto lg:max-w-none lg:shrink-0">
+          <button type="button" className={knopf} onClick={() => setzen('nein')}>{t('Ablehnen')}</button>
+          <button type="button" className={knopf} onClick={() => setzen('ja')}>{t('Akzeptieren')}</button>
+        </div>
       </div>
     </section>
   );
