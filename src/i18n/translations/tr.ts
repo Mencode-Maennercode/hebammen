@@ -190,6 +190,11 @@ const dict: Dict = {
   "Beige": "Bej",
   "Champagner": "Şampanya",
   "Petrol & Sand": "Petrol ve Kum",
+  "Cookie-Einstellungen": "Çerez ayarları",
+  "Karte und Film direkt anzeigen?": "Harita ve film doğrudan gösterilsin mi?",
+  "Wenn Sie akzeptieren, laden wir Google Maps und YouTube automatisch. Dabei werden Daten wie Ihre IP-Adresse an Google (auch in die USA) übertragen und Cookies können gesetzt werden. Sie können Ihre Wahl jederzeit über „Cookie-Einstellungen“ ändern.": "Kabul ederseniz Google Haritalar ve YouTube otomatik olarak yüklenir. Bu sırada IP adresiniz gibi veriler Google’a (ABD dahil) aktarılır ve çerezler yerleştirilebilir. Seçiminizi istediğiniz zaman “Çerez ayarları” üzerinden değiştirebilirsiniz.",
+  "Ablehnen": "Reddet",
+  "Akzeptieren": "Kabul et",
 };
 
 export default dict;

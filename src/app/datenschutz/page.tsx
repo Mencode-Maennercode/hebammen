@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Abschnitt, Rechtsseite } from '@/components/Rechtsseite';
+import { CookieEinstellungen } from '@/components/Einwilligung';
 import MatomoWiderspruch from '@/components/MatomoWiderspruch';
 import { analyse, kontakt } from '@/lib/site';
 
@@ -13,17 +14,17 @@ export default function DatenschutzSeite() {
   const trackt = Boolean(analyse.matomoUrl && analyse.matomoSiteId);
 
   return (
-    <Rechtsseite titel="Datenschutzerklärung" stand="Stand: November 2026">
+    <Rechtsseite titel="Datenschutzerklärung" stand="Stand: Dezember 2026">
       <Abschnitt titel="1. Das Wichtigste auf einen Blick">
         <p>
-          Diese Website setzt <strong>keine Cookies</strong> und lädt beim Aufruf{' '}
+          Ohne Ihre Einwilligung setzt diese Website <strong>keine Cookies</strong> und lädt{' '}
           <strong>keine Inhalte von fremden Servern</strong>: Schriften, Bilder, Videos und die Bilder unseres
-          Instagram-Profils liegen auf demselben Server wie die Seite selbst. Deshalb gibt es auch kein
-          Einwilligungsbanner.
+          Instagram-Profils liegen auf demselben Server wie die Seite selbst.
         </p>
         <p>
-          Die Karte (Google Maps) und unser Film (YouTube) werden erst geladen, wenn Sie das ausdrücklich per Klick
-          wünschen. {trackt && 'Zur anonymen Reichweitenmessung nutzen wir ein selbst gehostetes, cookieloses Matomo, dem Sie jederzeit widersprechen können.'}
+          Die Karte (Google Maps) und unser Film (YouTube) werden erst geladen, wenn Sie im Cookie-Banner auf
+          „Akzeptieren“ klicken oder den einzelnen Inhalt per Klick laden. Ihre Wahl können Sie jederzeit ändern:{' '}
+          <CookieEinstellungen className="text-brand underline underline-offset-2" />. {trackt && 'Zur anonymen Reichweitenmessung nutzen wir ein selbst gehostetes, cookieloses Matomo, dem Sie jederzeit widersprechen können.'}
         </p>
       </Abschnitt>
 
@@ -104,30 +105,33 @@ export default function DatenschutzSeite() {
         </Abschnitt>
       )}
 
-      <Abschnitt titel={`${trackt ? 6 : 5}. Google Maps (nur nach Klick)`}>
+      <Abschnitt titel={`${trackt ? 6 : 5}. Google Maps (nur mit Einwilligung)`}>
         <p>
           Im Kontaktbereich können Sie eine Karte von Google Maps einblenden. Anbieter ist die Google Ireland
           Limited, Gordon House, Barrow Street, Dublin 4, Irland. Die Karte wird <strong>erst geladen, wenn Sie
-          auf „Karte laden“ klicken</strong>. Erst dann werden Daten wie Ihre IP-Adresse an Google übertragen und
+          im Cookie-Banner auf „Akzeptieren“ oder direkt auf „Karte laden“ klicken</strong>. Erst dann werden Daten wie Ihre IP-Adresse an Google übertragen und
           können dort auch in die USA gelangen.
         </p>
         <p>
           Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), die Sie durch den
-          Klick erteilen und durch Neuladen der Seite jederzeit beenden können. Google ist nach dem EU-US Data
+          Klick erteilen und mit Wirkung für die Zukunft widerrufen können (über „Cookie-Einstellungen“; bei
+          Laden per Einzelklick durch Neuladen der Seite). Google kann dabei Cookies setzen. Google ist nach dem EU-US Data
           Privacy Framework zertifiziert. Mehr dazu:{' '}
           <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Google</a>.
         </p>
       </Abschnitt>
 
-      <Abschnitt titel={`${trackt ? 7 : 6}. YouTube (nur nach Klick)`}>
+      <Abschnitt titel={`${trackt ? 7 : 6}. YouTube (nur mit Einwilligung)`}>
         <p>
           Unseren Film „Einblick in unseren Kreißsaal“ binden wir über YouTube im erweiterten Datenschutzmodus
           (youtube-nocookie.com) ein. Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4,
-          Irland. Der Film wird <strong>erst geladen, wenn Sie auf „Film abspielen“ klicken</strong>. Dann werden
+          Irland. Der Film wird <strong>erst geladen, wenn Sie im Cookie-Banner auf „Akzeptieren“ oder direkt auf „Film
+          abspielen“ klicken</strong>. Dann werden
           Daten wie Ihre IP-Adresse an YouTube/Google übertragen, auch in die USA.
         </p>
         <p>
-          Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Mehr dazu:{' '}
+          Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), die Sie jederzeit über „Cookie-Einstellungen“ widerrufen
+          können. YouTube kann Cookies setzen oder Daten in Ihrem Browser speichern. Mehr dazu:{' '}
           <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Google</a>.
         </p>
       </Abschnitt>
@@ -149,10 +153,14 @@ export default function DatenschutzSeite() {
 
       <Abschnitt titel={`${trackt ? 9 : 8}. Speicherung im Browser`}>
         <p>
-          Wenn Sie eine Sprache oder ein Farbschema auswählen, merkt sich Ihr Browser diese Auswahl im lokalen
+          Wenn Sie eine Sprache auswählen, merkt sich Ihr Browser diese Auswahl im lokalen
           Speicher (localStorage). Diese Information verlässt Ihr Gerät nicht und dient nur dazu, die gewünschte
           Darstellung beim nächsten Besuch beizubehalten (§ 25 Abs. 2 Nr. 2 TDDDG). Sie können sie jederzeit über die
           Einstellungen Ihres Browsers löschen.
+        </p>
+        <p>
+          Ebenso merkt sich Ihr Browser im lokalen Speicher, ob Sie Google Maps und YouTube im Cookie-Banner
+          akzeptiert oder abgelehnt haben, damit wir Sie nicht bei jedem Besuch erneut fragen (§ 25 Abs. 2 Nr. 2 TDDDG).
         </p>
         <p>
           Schriftarten werden nicht von Google Fonts nachgeladen, sondern zusammen mit der Website von unserem Server

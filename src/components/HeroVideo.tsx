@@ -16,10 +16,14 @@ export function readVideo(): number {
   }
 }
 
+// Fest eingestellt: Video 2. Fuer die Auswahl wieder ThemeSwitcher einbinden und auf null setzen.
+const FIXED_VIDEO: number | null = 1;
+
 export default function HeroVideo() {
-  const [idx, setIdx] = useState(0);
+  const [idx, setIdx] = useState(FIXED_VIDEO ?? 0);
 
   useEffect(() => {
+    if (FIXED_VIDEO !== null) return;
     setIdx(readVideo());
     const on = () => setIdx(readVideo());
     window.addEventListener(VIDEO_EVENT, on);

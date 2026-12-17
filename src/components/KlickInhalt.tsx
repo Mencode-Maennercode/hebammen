@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { MapPin, Navigation, Play } from 'lucide-react';
 import { BASE_PATH, kontakt, links } from '@/lib/site';
 import { useI18n } from '@/i18n/I18nProvider';
+import { useEinwilligung } from './Einwilligung';
 
 /**
  * Google Maps erst nach Klick laden (Zwei-Klick-Loesung): Vorher wird keine
@@ -12,8 +13,9 @@ import { useI18n } from '@/i18n/I18nProvider';
 export function KarteNachKlick() {
   const { t } = useI18n();
   const [geladen, setGeladen] = useState(false);
+  const erlaubt = useEinwilligung();
 
-  if (geladen) {
+  if (geladen || erlaubt) {
     return (
       <iframe
         src="https://www.google.com/maps?q=Marienhospital+Bonn,+Robert-Koch-Stra%C3%9Fe+1,+53115+Bonn&output=embed"
@@ -74,8 +76,9 @@ export function KarteNachKlick() {
 export function FilmNachKlick({ titel }: { titel: string }) {
   const { t } = useI18n();
   const [geladen, setGeladen] = useState(false);
+  const erlaubt = useEinwilligung();
 
-  if (geladen) {
+  if (geladen || erlaubt) {
     return (
       <iframe
         src={`https://www.youtube-nocookie.com/embed/${links.youtubeId}?autoplay=1&rel=0&vq=hd1080`}

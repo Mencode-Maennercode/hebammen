@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { BASE_PATH, LOGO, kontakt } from '@/lib/site';
+import { CookieEinstellungen } from './Einwilligung';
 
 /** Gemeinsamer Rahmen fuer Impressum und Datenschutz. */
 export function Rechtsseite({ titel, stand, children }: { titel: string; stand?: string; children: ReactNode }) {
@@ -36,9 +37,10 @@ export function Rechtsseite({ titel, stand, children }: { titel: string; stand?:
       <footer className="border-t border-black/5 bg-white">
         <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-3 px-4 py-8 text-sm text-gray-500 sm:flex-row sm:px-6">
           <p>© {new Date().getFullYear()} {kontakt.name}</p>
-          <nav className="flex gap-6">
+          <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2">
             <a href={`${BASE_PATH}/impressum/`} className="hover:text-brand">Impressum</a>
             <a href={`${BASE_PATH}/datenschutz/`} className="hover:text-brand">Datenschutz</a>
+            <CookieEinstellungen className="hover:text-brand" />
           </nav>
         </div>
       </footer>

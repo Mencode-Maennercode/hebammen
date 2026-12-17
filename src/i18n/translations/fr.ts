@@ -189,6 +189,11 @@ const dict: Dict = {
   "Beige": "Beige",
   "Champagner": "Champagne",
   "Petrol & Sand": "Pétrole & sable",
+  "Cookie-Einstellungen": "Paramètres des cookies",
+  "Karte und Film direkt anzeigen?": "Afficher directement la carte et le film ?",
+  "Wenn Sie akzeptieren, laden wir Google Maps und YouTube automatisch. Dabei werden Daten wie Ihre IP-Adresse an Google (auch in die USA) übertragen und Cookies können gesetzt werden. Sie können Ihre Wahl jederzeit über „Cookie-Einstellungen“ ändern.": "Si vous acceptez, nous chargeons automatiquement Google Maps et YouTube. Des données telles que votre adresse IP sont alors transmises à Google (y compris aux États-Unis) et des cookies peuvent être déposés. Vous pouvez modifier votre choix à tout moment via « Paramètres des cookies ».",
+  "Ablehnen": "Refuser",
+  "Akzeptieren": "Accepter",
 };
 
 export default dict;

@@ -29,6 +29,7 @@ import FAQ from "@/components/content/FAQ";
 import TeamCarousel from "@/components/TeamCarousel";
 import LiveView from "@/components/LiveView";
 import { KarteNachKlick, FilmNachKlick } from "@/components/KlickInhalt";
+import { CookieEinstellungen } from "@/components/Einwilligung";
 import content from "@/data/content.json";
 import instagram from "@/data/instagram.json";
 import HeroVideo from "@/components/HeroVideo";
@@ -1021,6 +1022,9 @@ useEffect(() => {
                   <a href={`${BASE_PATH}/datenschutz/`} className="text-gray-400 hover:text-white transition-colors">
                     {t("Datenschutz")}
                   </a>
+                </li>
+                <li>
+                  <CookieEinstellungen className="text-gray-400 hover:text-white transition-colors" />
                 </li>
               </ul>
             </div>
