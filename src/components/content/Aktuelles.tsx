@@ -9,6 +9,10 @@ import { fetchAktuellesData } from '@/lib/google-api-client';
 import { asset } from '@/lib/site';
 import { useI18n, LOCALES } from '@/i18n/I18nProvider';
 
+/** KI-generiertes Platzhalterbild für Beiträge ohne eigenes Foto (Nachweis im Impressum). */
+const FALLBACK_BILD = '/aktuelles/fallback.webp';
+const bildVon = (e: AktuellesEntry) => e.bildname || FALLBACK_BILD;
+
 function formatDatum(datum: string, locale = 'de-DE'): string {
   if (!datum) return '';
   const d = new Date(datum);
@@ -135,10 +139,10 @@ export default function Aktuelles({ preloadedData }: { preloadedData?: Aktuelles
                 onClick={() => setSelectedPost(entry)}
                 className="group bg-white rounded-3xl overflow-hidden shadow-lg card-hover cursor-pointer flex-shrink-0 w-80 md:w-96 self-start"
               >
-                {entry.bildname && (
+                {(
                   <div className="aspect-[16/10] relative overflow-hidden">
                     <Image
-                      src={asset(entry.bildname)}
+                      src={asset(bildVon(entry))}
                       alt={tc(entry.titel)}
                       fill
                       className="object-cover transition-transform duration-700 group-hover:scale-110"
@@ -153,12 +157,6 @@ export default function Aktuelles({ preloadedData }: { preloadedData?: Aktuelles
                   </div>
                 )}
                 <div className="p-6">
-                  {!entry.bildname && entry.kategorie && (
-                    <span className="inline-flex items-center gap-1 bg-brand-soft px-3 py-1.5 rounded-full text-brand text-sm font-medium mb-3 block w-fit">
-                      <Clock size={14} />
-                      {tc(entry.kategorie)}
-                    </span>
-                  )}
                   {entry.datum && (
                     <p className="text-sm text-brand font-medium mb-2">{formatDatum(entry.datum, LOCALES[lang])}</p>
                   )}
@@ -199,10 +197,10 @@ export default function Aktuelles({ preloadedData }: { preloadedData?: Aktuelles
               onClick={(e) => e.stopPropagation()}
               className="bg-white rounded-3xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
             >
-              {selectedPost.bildname && (
+              {(
                 <div className="aspect-[16/9] relative">
                   <Image
-                    src={asset(selectedPost.bildname)}
+                    src={asset(bildVon(selectedPost))}
                     alt={tc(selectedPost.titel)}
                     fill
                     className="object-cover"
@@ -210,7 +208,7 @@ export default function Aktuelles({ preloadedData }: { preloadedData?: Aktuelles
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                 </div>
               )}
-              <div className={selectedPost.bildname ? "p-8 md:p-12" : "px-8 md:px-12 pt-6 pb-8 md:pb-12"}>
+              <div className="p-8 md:p-12">
                 <div className="flex items-center justify-between mb-6">
                   <div>
                     {selectedPost.datum && (

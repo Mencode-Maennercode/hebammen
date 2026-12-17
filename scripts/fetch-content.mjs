@@ -78,7 +78,14 @@ async function downloadImage(url, dir, name, width) {
   }
 }
 
+// Bilder, die nicht verwendet werden dürfen (Bildrechte ungeklärt). Drive-ID genügt.
+// 1w8_w5…: kostenpflichtiges Stockfoto (Günter Albers), Beitrag "Neue Website" – 17.12.2026 gesperrt.
+const GESPERRTE_BILDER = ['1w8_w5JTpq_jP7g9aENyArHcRAYylGZgC'];
+const istGesperrt = (url) => typeof url === 'string' && GESPERRTE_BILDER.some((id) => url.includes(id));
+
 async function localizeImages(payload) {
+  for (const a of payload.aktuelles) if (istGesperrt(a.bildname)) a.bildname = '';
+  for (const m of payload.team) if (istGesperrt(m.image)) m.image = '';
   await Promise.all(
     payload.team.map(async (m) => {
       m.image = await downloadImage(m.image, 'team', slug(m.name), 640);

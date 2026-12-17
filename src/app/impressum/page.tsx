@@ -135,7 +135,7 @@ export default function ImpressumSeite() {
         <p>
           Fotos des Teams und aus dem Kreißsaal: Hebammen am Marienhospital Bonn. Einzelne Stimmungsbilder und das
           Video auf der Startseite stammen von <a href="https://www.pexels.com" target="_blank" rel="noopener noreferrer">Pexels</a>{' '}
-          (lizenzfrei nutzbar).
+          (lizenzfrei nutzbar). Das Platzhalterbild bei Neuigkeiten ohne eigenes Foto ist mit KI erstellt (Krea).
         </p>
       </Abschnitt>
 
