@@ -8,10 +8,15 @@ name: Build & Deploy
 # Hinweis: Der frühere 'schedule'-Cron (*/30) wurde entfernt – GitHub führt
 # geplante Workflows nur „best effort" aus und verzögert/überspringt sie oft
 # (besonders zur vollen/halben Stunde). Deshalb übernimmt jetzt Apps Script den Takt.
+# Trigger 3: Einmal täglich (früh morgens) – damit Instagram, Bewertungen und
+#            Sheet-Änderungen auch ohne Klick spätestens am nächsten Tag online
+#            sind. Eine Verzögerung des GitHub-Crons ist bei 1x täglich egal.
 on:
   workflow_dispatch:
   push:
     branches: [master]
+  schedule:
+    - cron: '0 3 * * *'   # 03:00 UTC = 04:00 Uhr (Winter) / 05:00 Uhr (Sommer)
 
 permissions:
   contents: write   # nötig für peaceiris/actions-gh-pages (gh-pages Branch push)
@@ -73,8 +78,8 @@ jobs:
           fi
 
       # ── 5. Prüfen ob sich Inhalte geändert haben ───────────────────────────
-      #       Beim Schedule-Trigger: Deploy nur wenn Hash != letzter Deploy-Hash
-      #       Bei push/workflow_dispatch: immer deployen
+      #       Es wird IMMER deployt (auch beim täglichen Lauf), weil z.B. der
+      #       Instagram-Feed nicht im Hash steckt. Hash wird nur protokolliert.
       - name: Check for content changes
         id: diff
         run: |
@@ -84,13 +89,7 @@ jobs:
           OLD=$(curl -sf "https://mencode-maennercode.github.io/hebammen/content-hash.txt" 2>/dev/null || echo "none")
           echo "Alter Hash:  $OLD"
           echo "Neuer Hash:  $NEW"
-
-          if [ "$NEW" = "$OLD" ] && [ "${{ github.event_name }}" = "schedule" ]; then
-            echo "Inhalt unverändert – Deploy wird übersprungen."
-            echo "skip=true" >> $GITHUB_OUTPUT
-          else
-            echo "skip=false" >> $GITHUB_OUTPUT
-          fi
+          echo "skip=false" >> $GITHUB_OUTPUT
 
       # ── 6. Hash-Datei in public/ schreiben (wird in out/ kopiert → deployed) ─
       - name: Write content hash file
