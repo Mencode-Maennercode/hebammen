@@ -28,7 +28,7 @@
   "Wir haben heute eine neue Website bekommen, ich hoffe ihr habt spaß damit.": "We got a new website today, I hope you enjoy it!",
   "vor 3 Monaten": "3 months ago",
   "vor 10 Monaten": "10 months ago",
-  "vor 12 Monaten": "12 months ago"
+  "vor einem Jahr": "a year ago"
  },
  "tr": {
   "Was bedeutet das Dienstbelegsystem für Sie?": "Nöbetçi ebe sistemi sizin için ne anlama geliyor?",
@@ -59,7 +59,7 @@
   "Wir haben heute eine neue Website bekommen, ich hoffe ihr habt spaß damit.": "Bugün yeni bir web sitemiz oldu, umarım keyifle kullanırsınız.",
   "vor 3 Monaten": "3 ay önce",
   "vor 10 Monaten": "10 ay önce",
-  "vor 12 Monaten": "12 ay önce"
+  "vor einem Jahr": "bir yıl önce"
  },
  "ar": {
   "Was bedeutet das Dienstbelegsystem für Sie?": "ماذا يعني نظام القابلات المعتمدات بالمناوبة بالنسبة لكِ؟",
@@ -90,7 +90,7 @@
   "Wir haben heute eine neue Website bekommen, ich hoffe ihr habt spaß damit.": "حصلنا اليوم على موقع إلكتروني جديد، ونأمل أن تستمتعوا بتصفحه.",
   "vor 3 Monaten": "منذ 3 أشهر",
   "vor 10 Monaten": "منذ 10 أشهر",
-  "vor 12 Monaten": "منذ 12 شهرًا"
+  "vor einem Jahr": "منذ عام"
  },
  "ru": {
   "Was bedeutet das Dienstbelegsystem für Sie?": "Что означает для вас система дежурных акушерок?",
@@ -121,7 +121,7 @@
   "Wir haben heute eine neue Website bekommen, ich hoffe ihr habt spaß damit.": "У нас сегодня появился новый сайт, надеемся, он вам понравится.",
   "vor 3 Monaten": "3 месяца назад",
   "vor 10 Monaten": "10 месяцев назад",
-  "vor 12 Monaten": "12 месяцев назад"
+  "vor einem Jahr": "год назад"
  },
  "pl": {
   "Was bedeutet das Dienstbelegsystem für Sie?": "Co oznacza dla Państwa dyżurowy system opieki położniczej?",
@@ -152,7 +152,7 @@
   "Wir haben heute eine neue Website bekommen, ich hoffe ihr habt spaß damit.": "Mamy dzisiaj nową stronę internetową, mam nadzieję, że spodoba się Państwu.",
   "vor 3 Monaten": "3 miesiące temu",
   "vor 10 Monaten": "10 miesięcy temu",
-  "vor 12 Monaten": "12 miesięcy temu"
+  "vor einem Jahr": "rok temu"
  },
  "fr": {
   "Was bedeutet das Dienstbelegsystem für Sie?": "Que signifie le système de sages-femmes de garde pour vous ?",
@@ -183,7 +183,7 @@
   "Wir haben heute eine neue Website bekommen, ich hoffe ihr habt spaß damit.": "Nous avons un nouveau site web aujourd'hui, j'espère qu'il vous plaira !",
   "vor 3 Monaten": "il y a 3 mois",
   "vor 10 Monaten": "il y a 10 mois",
-  "vor 12 Monaten": "il y a 12 mois"
+  "vor einem Jahr": "il y a un an"
  },
  "es": {
   "Was bedeutet das Dienstbelegsystem für Sie?": "¿Qué significa el sistema de matronas de guardia para usted?",
@@ -214,6 +214,6 @@
   "Wir haben heute eine neue Website bekommen, ich hoffe ihr habt spaß damit.": "Hoy tenemos una nueva página web, espero que la disfruten.",
   "vor 3 Monaten": "hace 3 meses",
   "vor 10 Monaten": "hace 10 meses",
-  "vor 12 Monaten": "hace 12 meses"
+  "vor einem Jahr": "hace un año"
  }
 }
