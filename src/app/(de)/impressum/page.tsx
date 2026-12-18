@@ -204,18 +204,6 @@ export default function ImpressumSeite() {
         </ul>
       </Abschnitt>
 
-      <p className="text-sm text-gray-500">
-        Teile dieses Impressums beruhen auf dem{' '}
-        <a
-          href="https://www.e-recht24.de/impressum-generator.html"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline underline-offset-2"
-        >
-          Impressum-Generator von e-recht24.de
-        </a>
-        .
-      </p>
     </Rechtsseite>
   );
 }
