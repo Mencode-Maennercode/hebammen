@@ -37,9 +37,11 @@ export default function HeroVideo() {
       muted
       loop
       playsInline
-      preload="auto"
+      preload="metadata"
+      // Standbild sofort, das Video folgt
+      poster={VIDEOS[idx].replace(".mp4", ".webp")}
       // Ausschnitt so gewählt, dass der Venenzugang am linken Bildrand nicht zu sehen ist
-      className="hero-video w-full h-full object-cover object-[72%_50%] md:object-center md:scale-[1.4] md:origin-right"
+      className="hero-video bg-[#5f4a3c] w-full h-full object-cover object-[72%_50%] md:object-center md:scale-[1.4] md:origin-right"
     >
       <source src={VIDEOS[idx]} type="video/mp4" />
     </video>

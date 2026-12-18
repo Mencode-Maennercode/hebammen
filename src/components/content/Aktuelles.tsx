@@ -69,11 +69,17 @@ export default function Aktuelles({ preloadedData }: { preloadedData?: Aktuelles
     };
   }, [entries, updateArrows]);
 
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setSelectedPost(null); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, []);
+
   const scrollBy = (dir: 'left' | 'right') => {
     const el = scrollRef.current;
     if (!el) return;
     const card = el.querySelector('article') as HTMLElement | null;
-    const amount = (card?.offsetWidth ?? 320) + 32;
+    const amount = (card?.offsetWidth ?? 320) + (parseFloat(getComputedStyle(el).columnGap) || 0);
     el.scrollBy({ left: dir === 'right' ? amount : -amount, behavior: 'smooth' });
   };
 
@@ -118,7 +124,7 @@ export default function Aktuelles({ preloadedData }: { preloadedData?: Aktuelles
           {canScrollLeft && (
             <button
               onClick={() => scrollBy('left')}
-              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-5 z-10 w-10 h-10 rounded-full bg-white shadow-md border border-gray-100 flex items-center justify-center text-brand hover:bg-brand-soft hover:scale-110 transition-all duration-200"
+              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-5 z-10 w-11 h-11 rounded-full bg-white shadow-md border border-gray-100 hidden sm:flex items-center justify-center text-brand hover:bg-brand-soft hover:scale-110 transition-all duration-200"
               aria-label={t("Nach links scrollen")}
             >
               <ChevronLeft size={20} />
@@ -127,7 +133,7 @@ export default function Aktuelles({ preloadedData }: { preloadedData?: Aktuelles
 
           <div
             ref={scrollRef}
-            className="flex gap-8 overflow-x-auto pb-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+            className="-mx-4 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 pt-3 pb-10 sm:-mx-6 sm:scroll-px-6 sm:gap-8 sm:px-6 lg:mx-0 lg:scroll-px-2 lg:px-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
           >
             {entries.map((entry, index) => (
               <motion.article
@@ -136,8 +142,10 @@ export default function Aktuelles({ preloadedData }: { preloadedData?: Aktuelles
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
+                tabIndex={0}
+                onKeyDown={(e) => { if (e.key === 'Enter') setSelectedPost(entry); }}
                 onClick={() => setSelectedPost(entry)}
-                className="group bg-white rounded-3xl overflow-hidden shadow-lg card-hover cursor-pointer flex-shrink-0 w-80 md:w-96 self-start"
+                className={`group bg-white rounded-3xl overflow-hidden shadow-lg card-hover cursor-pointer flex-shrink-0 snap-start first:ms-auto last:me-auto self-start md:w-96 ${entries.length > 1 ? 'w-[86%] sm:w-80' : 'w-full max-w-96'}`}
               >
                 {(
                   <div className="aspect-[16/10] relative overflow-hidden">
@@ -156,7 +164,7 @@ export default function Aktuelles({ preloadedData }: { preloadedData?: Aktuelles
                     </div>
                   </div>
                 )}
-                <div className="p-6">
+                <div className="p-6" dir={lang === 'ar' ? 'rtl' : undefined}>
                   {entry.datum && (
                     <p className="text-sm text-brand font-medium mb-2">{formatDatum(entry.datum, LOCALES[lang])}</p>
                   )}
@@ -166,7 +174,7 @@ export default function Aktuelles({ preloadedData }: { preloadedData?: Aktuelles
                   <p className="text-gray-600 leading-relaxed mb-4 line-clamp-3">{tc(entry.text)}</p>
                   <div className="flex items-center gap-2 text-brand font-medium group-hover:gap-3 transition-all">
                     <span>{t("Mehr erfahren")}</span>
-                    <ChevronRight size={18} />
+                    <ChevronRight size={18} className="rtl:-scale-x-100" />
                   </div>
                 </div>
               </motion.article>
@@ -176,7 +184,7 @@ export default function Aktuelles({ preloadedData }: { preloadedData?: Aktuelles
           {canScrollRight && (
             <button
               onClick={() => scrollBy('right')}
-              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-5 z-10 w-10 h-10 rounded-full bg-white shadow-md border border-gray-100 flex items-center justify-center text-brand hover:bg-brand-soft hover:scale-110 transition-all duration-200"
+              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-5 z-10 w-11 h-11 rounded-full bg-white shadow-md border border-gray-100 hidden sm:flex items-center justify-center text-brand hover:bg-brand-soft hover:scale-110 transition-all duration-200"
               aria-label={t("Nach rechts scrollen")}
             >
               <ChevronRight size={20} />
@@ -187,7 +195,7 @@ export default function Aktuelles({ preloadedData }: { preloadedData?: Aktuelles
         {/* Post Detail Modal */}
         {selectedPost && (
           <div
-            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+            className="modal fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4"
             onClick={() => setSelectedPost(null)}
           >
             <motion.div
@@ -195,10 +203,18 @@ export default function Aktuelles({ preloadedData }: { preloadedData?: Aktuelles
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-white rounded-3xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+              className="relative flex bg-white rounded-3xl shadow-2xl max-w-3xl w-full max-h-full sm:max-h-[90dvh] overflow-hidden"
             >
+              <button
+                onClick={() => setSelectedPost(null)}
+                className="absolute top-3 end-3 z-10 w-11 h-11 rounded-full bg-black/45 backdrop-blur-sm hover:bg-black/60 flex items-center justify-center transition-colors text-white"
+                aria-label={t("Schließen")}
+              >
+                <X size={20} />
+              </button>
+              <div className="w-full overflow-y-auto overscroll-contain">
               {(
-                <div className="aspect-[16/9] relative">
+                <div className="aspect-[16/9] short:aspect-auto short:h-32 relative">
                   <Image
                     src={asset(bildVon(selectedPost))}
                     alt={tc(selectedPost.titel)}
@@ -208,8 +224,8 @@ export default function Aktuelles({ preloadedData }: { preloadedData?: Aktuelles
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                 </div>
               )}
-              <div className="p-8 md:p-12">
-                <div className="flex items-center justify-between mb-6">
+              <div className="p-6 sm:p-8 md:p-12">
+                <div className="mb-5">
                   <div>
                     {selectedPost.datum && (
                       <p className="text-sm text-brand font-medium mb-2">{formatDatum(selectedPost.datum, LOCALES[lang])}</p>
@@ -221,16 +237,9 @@ export default function Aktuelles({ preloadedData }: { preloadedData?: Aktuelles
                       </span>
                     )}
                   </div>
-                  <button
-                    onClick={() => setSelectedPost(null)}
-                    className="w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors"
-                    aria-label={t("Schließen")}
-                  >
-                    <X size={20} />
-                  </button>
                 </div>
 
-                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4 sm:mb-6">
                   {tc(selectedPost.titel)}
                 </h2>
 
@@ -239,6 +248,7 @@ export default function Aktuelles({ preloadedData }: { preloadedData?: Aktuelles
                     {tc(selectedPost.text)}
                   </p>
                 </div>
+              </div>
               </div>
             </motion.div>
           </div>

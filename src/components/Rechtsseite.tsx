@@ -13,13 +13,13 @@ export function Rechtsseite({ titel, stand, children }: { titel: string; stand?:
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={LOGO} alt="" width={44} height={44} className="h-11 w-11 shrink-0 object-contain" />
             <span className="min-w-0">
-              <span className="block truncate font-semibold text-brand">Hebammen am Marienhospital</span>
-              <span className="block truncate text-sm text-gray-500">Sanne, Wald & Partnerinnen</span>
+              <span className="block text-sm leading-tight font-semibold text-brand sm:text-base">Hebammen am Marienhospital</span>
+              <span className="hidden text-xs text-gray-500 min-[360px]:block sm:text-sm">Sanne, Wald & Partnerinnen</span>
             </span>
           </a>
           <a
             href={`${BASE_PATH}/`}
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-brand min-h-11 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
           >
             <ArrowLeft size={16} />
             <span className="hidden sm:inline">Zur Startseite</span>
@@ -29,18 +29,18 @@ export function Rechtsseite({ titel, stand, children }: { titel: string; stand?:
       </header>
 
       <main id="main-content" className="mx-auto max-w-4xl px-4 py-12 sm:px-6 md:py-20">
-        <h1 className="text-3xl font-bold text-gray-900 md:text-5xl">{titel}</h1>
+        <h1 className="text-[1.625rem] min-[360px]:text-3xl font-bold text-gray-900 sm:text-4xl md:text-5xl">{titel}</h1>
         {stand && <p className="mt-3 text-sm text-gray-500">{stand}</p>}
-        <div className="mt-10 space-y-6 rounded-3xl bg-white p-6 shadow-sm sm:p-10">{children}</div>
+        <div className="mt-10 space-y-6 rounded-3xl bg-white p-5 min-[360px]:p-6 shadow-sm sm:p-10">{children}</div>
       </main>
 
       <footer className="border-t border-black/5 bg-white">
         <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-3 px-4 py-8 text-sm text-gray-500 sm:flex-row sm:px-6">
-          <p>© {new Date().getFullYear()} {kontakt.name}</p>
-          <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-            <a href={`${BASE_PATH}/impressum/`} className="hover:text-brand">Impressum</a>
-            <a href={`${BASE_PATH}/datenschutz/`} className="hover:text-brand">Datenschutz</a>
-            <CookieEinstellungen className="hover:text-brand" />
+          <p className="text-center sm:text-start">© {new Date().getFullYear()} {kontakt.name}</p>
+          <nav className="flex flex-wrap justify-center gap-x-6">
+            <a href={`${BASE_PATH}/impressum/`} className="inline-flex min-h-11 items-center hover:text-brand">Impressum</a>
+            <a href={`${BASE_PATH}/datenschutz/`} className="inline-flex min-h-11 items-center hover:text-brand">Datenschutz</a>
+            <CookieEinstellungen className="inline-flex min-h-11 items-center hover:text-brand" />
           </nav>
         </div>
       </footer>
@@ -48,11 +48,11 @@ export function Rechtsseite({ titel, stand, children }: { titel: string; stand?:
   );
 }
 
-export function Abschnitt({ titel, children }: { titel: string; children: ReactNode }) {
+export function Abschnitt({ titel, id, children }: { titel: string; id?: string; children: ReactNode }) {
   return (
-    <section className="space-y-3 border-b border-gray-100 pb-6 last:border-0 last:pb-0">
-      <h2 className="text-xl font-bold text-gray-900 md:text-2xl">{titel}</h2>
-      <div className="space-y-3 leading-relaxed text-gray-700 [&_a]:break-words [&_a]:text-brand [&_a]:underline [&_a]:underline-offset-2 [&_h3]:pt-2 [&_h3]:font-semibold [&_h3]:text-gray-900">
+    <section id={id} className="scroll-mt-24 space-y-3 border-b border-gray-100 pb-6 last:border-0 last:pb-0">
+      <h2 className="text-xl font-bold text-gray-900 hyphens-auto md:text-2xl">{titel}</h2>
+      <div className="space-y-3 leading-relaxed text-gray-700 break-words [&_a]:break-words [&_a]:text-brand [&_a]:underline [&_a]:underline-offset-2 [&_h3]:pt-2 [&_h3]:font-semibold [&_h3]:text-gray-900">
         {children}
       </div>
     </section>

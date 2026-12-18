@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
   output: 'export',
   trailingSlash: true,
   reactCompiler: true,
+  // Eigene 404-Seite; noetig, weil jede Sprache ihr eigenes Grundgeruest hat
+  experimental: { globalNotFound: true },
   basePath,
   assetPrefix: basePath,
   // Projektwurzel explizit festlegen. Ohne das wählt Turbopack wegen einer

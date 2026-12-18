@@ -45,3 +45,6 @@ src/_api_backup/
 next-env.d.ts
 
 .vercel
+
+# Anwaltsunterlagen (Repo ist oeffentlich)
+/Anwalt-*

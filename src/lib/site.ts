@@ -6,6 +6,12 @@ export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
 /** Lokale Datei unter public/ mit basePath versehen (GitHub Pages: /hebammen). */
 export const asset = (path: string) => (path && path.startsWith('/') ? `${BASE_PATH}${path}` : path);
 
+/** Endgueltige Adresse – unabhaengig davon, wo gerade gebaut wird. */
+export const SITE_URL = 'https://www.hebammen-marienhospital-bonn.de';
+
+/** Vorschaubild fuer WhatsApp, Facebook & Co. (1200 x 630) */
+export const VORSCHAU = '/bilder/vorschau.jpg';
+
 export const LOGO = asset('/bilder/logo.png');
 
 export const kontakt = {
@@ -32,13 +38,11 @@ export const links = {
     'https://www.google.com/maps/search/?api=1&query=Hebammen+am+Marienhospital+Bonn+Robert-Koch-Stra%C3%9Fe+1',
   route: 'https://www.google.com/maps/dir/?api=1&destination=Robert-Koch-Stra%C3%9Fe+1%2C+53115+Bonn',
   youtubeId: 'H7R-qfjAkik',
+  youtubeKanal: 'https://www.youtube.com/@hebammen_marienhospital_bonn',
 } as const;
 
 /**
- * Selbst gehostetes Matomo (matomo.praesenzwert.de), cookielos.
- * Beide Felder leer = keine Messung, kein Skript.
+ * Solange die Postfaecher noch bei IONOS liegen (MX zeigt auf ionos.de), nennt die
+ * Datenschutzerklaerung IONOS mit. Nach dem Umzug der E-Mail zu netcup auf false setzen.
  */
-export const analyse = {
-  matomoUrl: 'https://matomo.praesenzwert.de/',
-  matomoSiteId: '6',
-} as const;
+export const emailBeiIonos: boolean = true;

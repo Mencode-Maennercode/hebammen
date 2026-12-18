@@ -29,7 +29,7 @@ export function KarteNachKlick() {
   }
 
   return (
-    <div className="relative flex h-full min-h-[420px] w-full flex-col items-center justify-center gap-5 overflow-hidden bg-brand-soft p-8 text-center">
+    <div className="relative flex h-full min-h-[420px] w-full flex-col items-center justify-center gap-5 overflow-hidden bg-brand-soft p-5 sm:p-8 text-center">
       <div
         aria-hidden
         className="absolute inset-0 opacity-40 [background-image:linear-gradient(var(--brand-light)_1px,transparent_1px),linear-gradient(90deg,var(--brand-light)_1px,transparent_1px)] [background-size:48px_48px]"
@@ -40,7 +40,7 @@ export function KarteNachKlick() {
       <div className="relative">
         <p className="text-xl font-bold text-gray-900">St. Marien-Hospital Bonn</p>
         <p className="text-gray-700">
-          {kontakt.strasse}, {kontakt.plz} {kontakt.ort}
+          {kontakt.strasse}, <span className="whitespace-nowrap">{kontakt.plz} {kontakt.ort}</span>
         </p>
       </div>
       <div className="relative flex flex-col gap-3 sm:flex-row">
@@ -73,12 +73,13 @@ export function KarteNachKlick() {
 }
 
 /** YouTube-Film erst nach Klick laden (youtube-nocookie.com). */
-export function FilmNachKlick({ titel }: { titel: string }) {
+export function FilmNachKlick({ titel, nurNachKlick = false }: { titel: string; nurNachKlick?: boolean }) {
   const { t } = useI18n();
   const [geladen, setGeladen] = useState(false);
   const erlaubt = useEinwilligung();
 
-  if (geladen || erlaubt) {
+  // nurNachKlick: mitten im Text nie von selbst starten
+  if (geladen || (erlaubt && !nurNachKlick)) {
     return (
       <iframe
         src={`https://www.youtube-nocookie.com/embed/${links.youtubeId}?autoplay=1&rel=0&vq=hd1080`}

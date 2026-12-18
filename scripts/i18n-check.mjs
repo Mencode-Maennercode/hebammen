@@ -13,7 +13,8 @@ const walk = (d) => {
   for (const e of fs.readdirSync(d, { withFileTypes: true })) {
     const p = path.join(d, e.name);
     if (e.isDirectory()) { if (!['_api_backup', 'i18n'].includes(e.name)) walk(p); }
-    else if (/\.tsx?$/.test(e.name)) files.push(p);
+    // ThemeSwitcher ist nicht eingebunden
+    else if (/\.tsx?$/.test(e.name) && e.name !== 'ThemeSwitcher.tsx') files.push(p);
   }
 };
 walk(SRC);
@@ -27,10 +28,13 @@ for (const f of files) {
   };
   visit(sf);
 }
-// Daten-Arrays in page.tsx, die per t(variable) uebersetzt werden
-const page = fs.readFileSync(path.join(SRC, 'app', 'page.tsx'), 'utf8');
-for (const m of page.matchAll(/(?:label|title|description): "([^"]+)"/g)) keys.add(m[1]);
-for (const m of fs.readFileSync(path.join(SRC, 'components', 'ThemeSwitcher.tsx'), 'utf8').matchAll(/name: '([^']+)'/g)) keys.add(m[1]);
+// Daten-Arrays, die per t(variable) uebersetzt werden
+const start = fs.readFileSync(path.join(SRC, "components", "Startseite.tsx"), "utf8");
+for (const m of start.matchAll(/(?:label|title|description|alt): "([^"]+)"/g)) keys.add(m[1]);
+const themen = fs.readFileSync(path.join(SRC, "lib", "themen.ts"), "utf8");
+for (const m of themen.matchAll(/(?:titel|untertitel|seoTitel|seoText|bildText): '([^']+)'/g)) keys.add(m[1]);
+for (const m of fs.readFileSync(path.join(SRC, "components", "Unterseite.tsx"), "utf8").matchAll(/['[w-]+', '([^']+)']/g)) keys.add(m[1]);
+keys.add("Allgemein"); // FAQ ohne Kategorie
 
 const sorted = [...keys].sort();
 if (process.argv.includes('--keys')) { console.log(JSON.stringify(sorted, null, 1)); process.exit(0); }

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { memo, useState, useEffect, useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { asset } from '@/lib/site';
@@ -16,7 +16,7 @@ interface TeamCarouselProps {
   team: TeamMember[];
 }
 
-function MemberCard({ member, priority = false }: { member: TeamMember; priority?: boolean }) {
+const MemberCard = memo(function MemberCard({ member, priority = false, doppelt = false }: { member: TeamMember; priority?: boolean; doppelt?: boolean }) {
   const [imgError, setImgError] = useState(false);
   const [imgLoaded, setImgLoaded] = useState(false);
   // Die Seite ist statisch vorgerendert: Das Bild ist oft schon geladen, bevor
@@ -27,7 +27,7 @@ function MemberCard({ member, priority = false }: { member: TeamMember; priority
   }, []);
 
   return (
-    <article className="group/card flex-shrink-0 w-[200px]">
+    <article aria-hidden={doppelt || undefined} className="group/card flex-shrink-0 w-[200px]">
       <div className="relative rounded-3xl overflow-hidden card-hover w-full h-[267px]">
         {!imgError && member.image ? (
           <img
@@ -62,7 +62,7 @@ function MemberCard({ member, priority = false }: { member: TeamMember; priority
       </div>
     </article>
   );
-}
+});
 
 const CARD_WIDTH = 224; // 200px card + 24px gap (gap-6)
 const SCROLL_SPEED = 0.5; // px per frame
@@ -73,8 +73,21 @@ export default function TeamCarousel({ team }: TeamCarouselProps) {
   const offsetRef = useRef(0);
   const rafRef = useRef<number | null>(null);
   const pausedRef = useRef(false);
-  const [isPaused, setIsPaused] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
+  // Erst bewegen und Bilder vorladen, wenn das Karussell in die Naehe kommt
+  const rootRef = useRef<HTMLDivElement>(null);
+  const sichtbarRef = useRef(false);
+  const [nah, setNah] = useState(false);
+
+  useEffect(() => {
+    if (!rootRef.current) return;
+    const io = new IntersectionObserver(([e]) => {
+      sichtbarRef.current = e.isIntersecting;
+      if (e.isIntersecting) setNah(true);
+    }, { rootMargin: '400px' });
+    io.observe(rootRef.current);
+    return () => io.disconnect();
+  }, []);
 
   // Duplicate the team so the marquee can loop seamlessly
   const displayTeam = team.length > 0 ? [...team, ...team] : [];
@@ -94,8 +107,11 @@ export default function TeamCarousel({ team }: TeamCarouselProps) {
   useEffect(() => {
     if (team.length === 0) return;
 
+    // Wer Bewegung reduziert, blaettert nur per Wischen oder Pfeil
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
     const tick = () => {
-      if (!pausedRef.current) {
+      if (!pausedRef.current && sichtbarRef.current) {
         offsetRef.current += SCROLL_SPEED;
         if (offsetRef.current >= singleSetWidth) {
           offsetRef.current -= singleSetWidth;
@@ -111,8 +127,8 @@ export default function TeamCarousel({ team }: TeamCarouselProps) {
     };
   }, [team.length, singleSetWidth, applyTransform]);
 
-  const pause = () => { pausedRef.current = true; setIsPaused(true); };
-  const resume = () => { pausedRef.current = false; setIsPaused(false); };
+  const pause = () => { pausedRef.current = true; };
+  const resume = () => { pausedRef.current = false; };
 
   const step = (dir: number) => {
     let next = offsetRef.current + dir * CARD_WIDTH;
@@ -128,20 +144,48 @@ export default function TeamCarousel({ team }: TeamCarouselProps) {
     }
   };
 
+  // Wischen mit dem Finger; senkrechtes Scrollen bleibt beim Browser (touch-pan-y)
+  const dragX = useRef<number | null>(null);
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (e.pointerType === 'mouse') return;
+    dragX.current = e.clientX;
+    pause();
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    if (dragX.current === null) return;
+    const next = offsetRef.current + dragX.current - e.clientX;
+    dragX.current = e.clientX;
+    offsetRef.current = ((next % singleSetWidth) + singleSetWidth) % singleSetWidth;
+    applyTransform();
+  };
+  const onPointerEnd = () => {
+    if (dragX.current === null) return;
+    dragX.current = null;
+    resume();
+  };
+
   if (team.length === 0) return null;
 
   return (
     <div
+      ref={rootRef}
       className="relative group"
       dir="ltr"
-      onMouseEnter={pause}
-      onMouseLeave={resume}
+      onPointerEnter={(e) => { if (e.pointerType === 'mouse') pause(); }}
+      onPointerLeave={(e) => { if (e.pointerType === 'mouse') resume(); }}
     >
       {/* Carousel Container */}
-      <div className="relative overflow-hidden">
+      <div
+        className="relative -mx-4 overflow-hidden touch-pan-y sm:mx-0"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerEnd}
+        onPointerCancel={onPointerEnd}
+        onPointerLeave={onPointerEnd}
+      >
         {/* Edge blur overlays for smooth fade effect */}
-        <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-brand-cream via-brand-cream/80 to-transparent z-10 pointer-events-none" />
-        <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-brand-cream via-brand-cream/80 to-transparent z-10 pointer-events-none" />
+        <div className="absolute inset-y-0 left-0 w-6 sm:w-20 lg:w-32 bg-gradient-to-r from-brand-cream via-brand-cream/80 to-transparent z-10 pointer-events-none" />
+        <div className="absolute inset-y-0 right-0 w-6 sm:w-20 lg:w-32 bg-gradient-to-l from-brand-cream via-brand-cream/80 to-transparent z-10 pointer-events-none" />
 
         <div className="overflow-hidden py-2">
           <div
@@ -152,7 +196,8 @@ export default function TeamCarousel({ team }: TeamCarouselProps) {
               <MemberCard
                 key={`${member.name}-${index}`}
                 member={member}
-                priority={index < 12}
+                priority={nah && index < 12}
+                doppelt={index >= team.length}
               />
             ))}
           </div>
@@ -163,7 +208,7 @@ export default function TeamCarousel({ team }: TeamCarouselProps) {
       <div className="flex justify-center items-center gap-4 mt-8">
         <button
           onClick={() => step(-1)}
-          className="w-12 h-12 rounded-full bg-brand text-white flex items-center justify-center hover:bg-brand-dark transition-all hover:scale-110 shadow-lg"
+          className="w-12 h-12 shrink-0 rounded-full bg-brand text-white flex items-center justify-center hover:bg-brand-dark transition-all hover:scale-110 shadow-lg"
           aria-label={t("Vorheriges Teammitglied")}
         >
           <ChevronLeft size={24} />
@@ -171,10 +216,10 @@ export default function TeamCarousel({ team }: TeamCarouselProps) {
 
         {/* Progress Indicator */}
         <div className="flex gap-1 items-center">
-          <span className="text-sm text-gray-500 mr-2">
+          <span className="whitespace-nowrap text-sm tabular-nums text-gray-600 mr-2">
             {currentIndex + 1} / {team.length}
           </span>
-          <div className="w-32 h-1 bg-gray-200 rounded-full overflow-hidden">
+          <div className="w-24 sm:w-32 h-1 bg-gray-200 rounded-full overflow-hidden">
             <motion.div
               className="h-full bg-brand"
               animate={{ width: `${((currentIndex + 1) / team.length) * 100}%` }}
@@ -185,7 +230,7 @@ export default function TeamCarousel({ team }: TeamCarouselProps) {
 
         <button
           onClick={() => step(1)}
-          className="w-12 h-12 rounded-full bg-brand text-white flex items-center justify-center hover:bg-brand-dark transition-all hover:scale-110 shadow-lg"
+          className="w-12 h-12 shrink-0 rounded-full bg-brand text-white flex items-center justify-center hover:bg-brand-dark transition-all hover:scale-110 shadow-lg"
           aria-label={t("Nächstes Teammitglied")}
         >
           <ChevronRight size={24} />

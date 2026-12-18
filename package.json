@@ -10,6 +10,7 @@
     "start": "next start",
     "lint": "eslint",
     "fetch-instagram": "node scripts/fetch-instagram.mjs",
+    "seo:check": "node scripts/seo-check.mjs",
     "i18n:check": "node scripts/i18n-check.mjs",
     "translate": "node scripts/translate-content.mjs"
   },

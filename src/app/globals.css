@@ -104,6 +104,45 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* Flache Bildschirme (Handy im Querformat) */
+@custom-variant short (@media (max-height: 500px));
+
+/* Sprungziele nicht unter der festen Kopfzeile verstecken */
+html {
+  scroll-padding-top: 4rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Hintergrund steht still, solange ein Fenster offen ist */
+html:has(.modal) {
+  overflow: hidden;
+}
+
+/* Saubere Umbrueche: keine einzelnen Woerter in der letzten Zeile */
+@layer base {
+  h1, h2, h3 {
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  .text-center p {
+    text-wrap: balance;
+  }
+}
+
+/* Icons nie zusammendruecken */
+svg.lucide {
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
 * {
   scroll-behavior: smooth;
   scrollbar-width: thin;
@@ -175,9 +214,11 @@ body {
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.card-hover:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 25px 50px -12px rgb(var(--brand-rgb) / 0.25);
+@media (hover: hover) {
+  .card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px -12px rgb(var(--brand-rgb) / 0.25);
+  }
 }
 
 .animate-float {
