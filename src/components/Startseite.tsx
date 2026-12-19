@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Menu,
   X,
@@ -56,6 +56,8 @@ const instagramPosts = (instagram.posts ?? []) as InstagramPost[];
 export default function Startseite() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [mobileLangOpen, setMobileLangOpen] = useState(false);
+
   const [activeSection, setActiveSection] = useState("home");
   const [expandedReviews, setExpandedReviews] = useState<Set<number>>(new Set());
 
@@ -175,6 +177,8 @@ useEffect(() => {
     { number: "24/7", label: "Erreichbarkeit" },
   ];
 
+  const solid = isScrolled || isMobileMenuOpen;
+
   return (
     <div className="min-h-screen bg-white overflow-x-clip">
 
@@ -187,10 +191,23 @@ useEffect(() => {
         }`}
         role="banner"
       >
-        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:pe-32 min-[1500px]:pe-8" aria-label={t("Hauptnavigation")}>
-          <div className="flex items-center justify-between">
+        {/* Weisse Leiste schiebt auf Hero-Ebene beim Oeffnen von rechts herein */}
+        <AnimatePresence>
+          {isMobileMenuOpen && !isScrolled && (
+            <motion.div
+              aria-hidden
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "spring", stiffness: 380, damping: 34 }}
+              className="lg:hidden absolute inset-0 glass-effect shadow-lg"
+            />
+          )}
+        </AnimatePresence>
+        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:pe-32 min-[1500px]:pe-8" aria-label={t("Hauptnavigation")}>
+          <div className="relative flex items-center justify-between">
             <a href="#home" className="flex items-center gap-3 group" aria-label={t("Zur Startseite")}>
-              <div className={`relative w-14 h-14 sm:w-16 sm:h-16 transition-all duration-700 group-hover:scale-105 ${isScrolled ? "opacity-100" : "opacity-0"}`}>
+              <div className={`relative w-14 h-14 sm:w-16 sm:h-16 transition-all duration-700 group-hover:scale-105 ${solid ? "opacity-100" : "opacity-0"}`}>
                 <Image
                   src={LOGO}
                   alt={t("Hebammen am Marienhospital Bonn Logo")}
@@ -200,24 +217,24 @@ useEffect(() => {
                   priority
                 />
               </div>
-              <div className={`hidden sm:block transition-all duration-700 ${isScrolled ? "opacity-100" : "opacity-0"}`}>
-                <p className={`font-semibold text-lg transition-colors ${isScrolled ? "text-brand" : "text-white"}`}>
+              <div className={`hidden sm:block lg:hidden xl:block transition-all duration-700 ${solid ? "opacity-100" : "opacity-0"}`}>
+                <p className={`font-semibold text-lg transition-colors ${solid ? "text-brand" : "text-white"}`}>
                   Hebammen am Marienhospital
                 </p>
-                <p className={`text-sm transition-colors ${isScrolled ? "text-brand-dark" : "text-white/80"}`}>
+                <p className={`text-sm transition-colors ${solid ? "text-brand-dark" : "text-white/80"}`}>
                   Sanne, Wald &amp; Partnerinnen
                 </p>
               </div>
             </a>
 
             {/* Desktop Navigation */}
-            <div className="hidden xl:flex shrink-0 items-center gap-6 whitespace-nowrap min-[1500px]:gap-8">
+            <div className="hidden lg:flex shrink-0 items-center gap-6 whitespace-nowrap min-[1500px]:gap-8">
               {navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   className={`relative font-medium transition-colors hover:text-brand ${
-                    isScrolled ? "text-gray-700" : "text-white"
+                    solid ? "text-gray-700" : "text-white"
                   } ${activeSection === link.href.slice(1) ? "text-brand" : ""}`}
                 >
                   {t(link.label)}
@@ -231,19 +248,20 @@ useEffect(() => {
               ))}
               <a
                 href={`tel:${kontakt.pforte.tel}`}
-                className="flex items-center gap-2 bg-brand text-white px-5 py-2.5 rounded-full font-medium hover:bg-brand-dark transition-all hover:shadow-lg hover:scale-105"
+                aria-label={t("Anrufen")}
+                className="flex items-center gap-2 bg-brand text-white px-3 xl:px-5 py-2.5 rounded-full font-medium hover:bg-brand-dark transition-all hover:shadow-lg hover:scale-105"
               >
                 <Phone size={18} />
-                <span>{t("Anrufen")}</span>
+                <span className="hidden xl:inline">{t("Anrufen")}</span>
               </a>
 
             </div>
 
             {/* Mobile Menu Button */}
             <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className={`xl:hidden p-2 rounded-lg transition-colors ${
-                isScrolled ? "text-brand" : "text-white"
+              onClick={() => { setMobileLangOpen(false); setIsMobileMenuOpen(!isMobileMenuOpen); }}
+              className={`lg:hidden p-2 rounded-lg transition-colors ${
+                solid ? "text-brand" : "text-white"
               }`}
               aria-label={isMobileMenuOpen ? t("Menü schließen") : t("Menü öffnen")}
               aria-expanded={isMobileMenuOpen}
@@ -253,33 +271,54 @@ useEffect(() => {
           </div>
 
           {/* Mobile Navigation */}
+          <AnimatePresence>
           {isMobileMenuOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              className="xl:hidden absolute top-full left-0 right-0 bg-white shadow-xl border-t border-gray-100 max-h-[calc(100svh-5rem)] overflow-y-auto overscroll-contain"
+              key="menu"
+              initial={{ opacity: 0, x: 48 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 48 }}
+              transition={{ type: "spring", stiffness: 380, damping: 34 }}
+              className="lg:hidden absolute top-full start-auto end-0 w-[min(15rem,100vw)] glass-effect shadow-xl rounded-bl-3xl max-h-[calc(100svh-5rem)] overflow-y-auto overscroll-contain"
             >
               <div className="flex flex-col px-6 py-4 gap-1">
-                {navLinks.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="flex min-h-11 items-center text-gray-700 font-medium py-2 hover:text-brand transition-colors"
-                  >
-                    {t(link.label)}
-                  </a>
-                ))}
-                <a
-                  href={`tel:${kontakt.pforte.tel}`}
-                  className="flex items-center justify-center gap-2 bg-brand text-white mt-2 px-5 py-3 rounded-full font-medium hover:bg-brand-dark transition-colors"
-                >
-                  <Phone size={18} />
-                  <span dir="ltr">0228 - 505 0</span>
-                </a>
+                {navLinks.map((link) => {
+                  const a = (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="flex min-h-11 flex-1 items-center text-gray-700 font-medium py-2 hover:text-brand transition-colors"
+                    >
+                      {t(link.label)}
+                    </a>
+                  );
+                  return link.href === "#kontakt" ? (
+                    <div key={link.href} className="flex items-center gap-2">
+                      {a}
+                      <a
+                        href={`tel:${kontakt.pforte.tel}`}
+                        aria-label={t("Anrufen")}
+                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand text-white hover:bg-brand-dark transition-colors"
+                      >
+                        <Phone size={18} />
+                      </a>
+                    </div>
+                  ) : a;
+                })}
                 {/* Mobile Language Selector */}
-                <div className="grid grid-cols-2 gap-2 mt-3 pt-3 border-t border-gray-100 sm:grid-cols-4 language-selector">
+                <div className="mt-3 pt-3 border-t border-gray-100 language-selector">
+                <button
+                  onClick={() => setMobileLangOpen(!mobileLangOpen)}
+                  aria-expanded={mobileLangOpen}
+                  aria-label={t("Sprache auswählen")}
+                  className="flex min-h-11 w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-100"
+                >
+                  <span className="w-7 h-4.5 shrink-0">{languages.find(l => l.code === selectedLanguage)?.svgFlag}</span>
+                  <span className="flex-1 text-start">{languages.find(l => l.code === selectedLanguage)?.name}</span>
+                  <ChevronDown size={18} className={`transition-transform ${mobileLangOpen ? "rotate-180" : ""}`} />
+                </button>
+                {mobileLangOpen && <div className="grid grid-cols-2 gap-2 mt-2">
                   {languages.map((lang) => (
                     <a
                       key={lang.code}
@@ -299,14 +338,16 @@ useEffect(() => {
                       <span className="truncate">{lang.name}</span>
                     </a>
                   ))}
+                </div>}
                 </div>
               </div>
             </motion.div>
           )}
+          </AnimatePresence>
         </nav>
 
         {/* Language Selector - absolut rechtsbündig, nur Desktop */}
-        <div className="absolute end-4 top-0 bottom-0 hidden xl:flex items-center language-selector">
+        <div className="absolute end-4 top-0 bottom-0 hidden lg:flex items-center language-selector">
           <div className="relative">
             <button
               onClick={(e) => { e.stopPropagation(); setShowLanguageDropdown(!showLanguageDropdown); }}
@@ -627,23 +668,27 @@ useEffect(() => {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-center mb-10 md:mb-14"
+              className="mb-10 md:mb-14 lg:flex lg:items-end lg:justify-between lg:gap-12"
             >
+              <div>
               <span className="inline-flex items-center gap-2 text-brand font-medium mb-4">
                 <span>{t("Bewertungen")}</span>
               </span>
-              <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6">
+              <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6 lg:mb-0">
                 {t("Was Familien sagen")}
               </h2>
-              <div className="flex items-center justify-center gap-2 mb-4">
+              </div>
+              <div className="lg:pb-1 lg:text-end">
+              <div className="flex items-center gap-2 mb-4 lg:justify-end">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} size={28} className="text-brand-gold" fill="currentColor" />
                 ))}
               </div>
               <p className="text-lg text-gray-600">{overallRating} {t("von 5 Sternen auf Google")} <span className="whitespace-nowrap">({totalReviews} {t("Bewertungen")})</span></p>
+              </div>
             </motion.div>
 
-            <div className="flex flex-wrap justify-center gap-5 md:gap-8">
+            <div className="grid gap-5 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
               {googleReviews.map((review, index) => {
                 const isExpanded = expandedReviews.has(index);
                 const uebersetzt = review.i18n?.[selectedLanguage];
@@ -658,7 +703,7 @@ useEffect(() => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1 }}
-                    className="flex w-full flex-col bg-white rounded-3xl p-6 sm:p-8 shadow-lg card-hover md:w-[calc(50%-1rem)] lg:w-[calc((100%-4rem)/3)]"
+                    className="flex w-full flex-col bg-white rounded-3xl p-6 sm:p-8 shadow-lg card-hover"
                   >
                     <div className="flex gap-1 mb-4">
                       {[...Array(review.rating)].map((_, i) => (
@@ -695,7 +740,7 @@ useEffect(() => {
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
-              className="text-center mt-12"
+              className="mt-12"
             >
               <a
                 href={links.googleBewertungen}
@@ -707,7 +752,7 @@ useEffect(() => {
                 <ArrowRight size={18} className="rtl:-scale-x-100" />
               </a>
               {/* Hinweis nach § 5b Abs. 3 UWG, ausfuehrlich im Impressum */}
-              <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-gray-600">
+              <p className="mt-5 max-w-xl text-sm leading-relaxed text-gray-600">
                 {t("Auswahl von Google. Wir prüfen nicht, ob die Bewertungen von Familien stammen, die wir betreut haben.")}{" "}
                 <a href={`${BASE_PATH}/impressum/#bewertungen`} className="underline underline-offset-2 hover:text-brand">
                   {t("Mehr dazu")}

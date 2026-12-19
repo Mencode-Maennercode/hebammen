@@ -106,7 +106,7 @@ export default function Aktuelles({ preloadedData }: { preloadedData?: Aktuelles
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-10 md:mb-14"
+          className="mb-10 md:mb-14"
         >
           <span className="inline-flex items-center gap-2 text-brand font-medium mb-4">
             <Calendar size={20} />
@@ -115,7 +115,7 @@ export default function Aktuelles({ preloadedData }: { preloadedData?: Aktuelles
           <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6">
             {t("Neuigkeiten von uns")}
           </h2>
-          <p className="max-w-2xl mx-auto text-lg text-gray-600">
+          <p className="max-w-2xl text-lg text-gray-600">
             {t("Bleiben Sie informiert über aktuelle Ereignisse und wichtige Informationen.")}
           </p>
         </motion.div>
@@ -145,7 +145,7 @@ export default function Aktuelles({ preloadedData }: { preloadedData?: Aktuelles
                 tabIndex={0}
                 onKeyDown={(e) => { if (e.key === 'Enter') setSelectedPost(entry); }}
                 onClick={() => setSelectedPost(entry)}
-                className={`group bg-white rounded-3xl overflow-hidden shadow-lg card-hover cursor-pointer flex-shrink-0 snap-start first:ms-auto last:me-auto self-start md:w-96 ${entries.length > 1 ? 'w-[86%] sm:w-80' : 'w-full max-w-96'}`}
+                className={`group bg-white rounded-3xl overflow-hidden shadow-lg card-hover cursor-pointer flex-shrink-0 snap-start self-start md:w-96 ${entries.length > 1 ? 'w-[86%] sm:w-80' : 'w-full max-w-96'}`}
               >
                 {(
                   <div className="aspect-[16/10] relative overflow-hidden">
