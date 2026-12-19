@@ -10,7 +10,7 @@
 - **Zertifikat** ist bei Netcup schon aktiv (Let's Encrypt, Domain und `www`, bis 19.03.2027), geprüft per DNS. **Direkt nach dem Umschalten** im Web-Panel „Zertifikat erneut ausstellen“ mit Methode **HTTP** wählen. Nur damit klappt die automatische Verlängerung ohne neue TXT-Einträge. Danach „Websites schützen“ einschalten. `.github/workflows/zertifikat.yml` prüft täglich und meldet sich 20 Tage vor Ablauf.
 - **Domain erst nach der Mail umziehen:** Sie hängt am IONOS-Mailvertrag, ein früherer Umzug kann die IONOS-Postfächer stören.
 - Mailserver: `mx9849.netcup.net` (IMAP 993, SMTP 465, beide SSL). Alte Mails kopieren: https://mailsync.netcup.net/
-- **Automatik:** Jeder Push auf `master`, jede Sheet-Änderung und der tägliche Lauf bauen die Seite und laden sie per SSH zu Netcup (`.github/workflows/deploy.yml`, `scripts/deploy-netcup.sh`). Von Hand: `npm run build:live`, dann `bash scripts/deploy-netcup.sh`.
+- **Automatik:** Jeder Push auf `master`, jede Sheet-Änderung und der tägliche Lauf bauen die Seite und legen sie in den Branch `netcup` (`.github/workflows/deploy.yml`). Netcup ist im Web-Panel unter „Git“ damit verbunden und spielt sie automatisch ein. Notfalls von Hand: `npm run build:live`, dann `bash scripts/deploy-netcup.sh`.
 - Alte Wix-Seite und DNS-Stand liegen lokal unter `../sicherungen/hebammen-wix-alt/`. Die Mail-Hilfe für das Team liegt in `mail-umzug/`.
 
 ## Vorher

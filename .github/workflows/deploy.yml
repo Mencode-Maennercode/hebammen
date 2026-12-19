@@ -116,10 +116,10 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./out
 
-      # ── 9. Echte Domain: eigener Build ohne basePath, per SSH zu Netcup ────
+      # ── 9. Echte Domain: eigener Build ohne basePath, Branch "netcup" ─────
       #       Ohne Entwurfs-Markierungen (NEXT_PUBLIC_LIVE). SEO und Uebersetzung warnen
       #       nur, damit eine Textaenderung im Sheet nichts blockiert. Bricht der Build
-      #       oder die Pruefung im Upload-Skript ab, bleibt der letzte gute Stand online.
+      #       oder die Pruefung ab, bleibt der letzte gute Stand online.
       - name: Build fuer Netcup
         env:
           NEXT_PUBLIC_CONTENT_API_URL: ${{ secrets.CONTENT_API_URL }}
@@ -130,12 +130,19 @@ jobs:
           npm run i18n:check || echo "::warning::Uebersetzung unvollstaendig"
           npm run seo:check || echo "::warning::SEO-Pruefung hat Hinweise"
 
-      - name: Upload zu Netcup
-        env:
-          NETCUP_SSH_KEY: ${{ secrets.NETCUP_SSH_KEY }}
+      - name: Pruefen, ob der Build live gehen darf
         run: |
-          install -d -m 700 ~/.ssh
-          printf '%s\n' "$NETCUP_SSH_KEY" > ~/.ssh/netcup_hebammen
-          chmod 600 ~/.ssh/netcup_hebammen
-          echo 'a9847.netcup.net ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGmLfLSS29n1iwDVVeTBX7PRgXsmiLyLGAZ+milcQ/bS' >> ~/.ssh/known_hosts
-          bash scripts/deploy-netcup.sh
+          for f in index.html .htaccess impressum/index.html datenschutz/index.html _next; do
+            [ -e "out/$f" ] || { echo "::error::out/$f fehlt"; exit 1; }
+          done
+          if grep -q 'data-hinweis' out/impressum/index.html out/datenschutz/index.html; then
+            echo "::error::Entwurfs-Markierungen im Build"; exit 1
+          fi
+
+      # Netcup ist im Web-Panel (Git) mit diesem Branch verbunden und spielt ihn automatisch ein.
+      - name: Fertige Seite in den Branch netcup legen
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: netcup
+          publish_dir: ./out

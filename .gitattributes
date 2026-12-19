@@ -1,2 +1,4 @@
 # Apache-Konfiguration immer mit Linux-Zeilenenden
 public/.htaccess text eol=lf
+# Skripte laufen auf Linux
+*.sh text eol=lf
