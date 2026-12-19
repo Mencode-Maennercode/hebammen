@@ -824,7 +824,7 @@ useEffect(() => {
                           />
                           {post.timestamp && (
                             <span className="absolute inset-x-0 bottom-0 hidden min-[380px]:block bg-gradient-to-t from-black/70 to-transparent px-1.5 pb-1 pt-4 text-right text-[10px] font-semibold leading-none text-white sm:text-[11px]">
-                              {new Date(post.timestamp).toLocaleDateString(dateLocale, { day: 'numeric', month: 'short' })}
+                              {new Date(post.timestamp).toLocaleDateString(dateLocale, { day: 'numeric', month: 'short', timeZone: 'Europe/Berlin' })}
                             </span>
                           )}
                         </a>

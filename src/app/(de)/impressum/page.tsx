@@ -101,10 +101,10 @@ export default function ImpressumSeite() {
           <br />
           {kontakt.plz} {kontakt.ort}
         </p>
+        <Neu hinweis="Ergänzt: Die Rechtsform steht nur im Namen, eine eigene Zeile ist klarer." block>
+          Rechtsform: Partnerschaftsgesellschaft
+        </Neu>
         <p>
-          <Neu hinweis="Ergänzt: Die Rechtsform steht nur im Namen, eine eigene Zeile ist klarer." block>
-            Rechtsform: Partnerschaftsgesellschaft
-          </Neu>
           Registergericht: Amtsgericht Bonn
           <br />
           Partnerschaftsregisternummer: PR 5457

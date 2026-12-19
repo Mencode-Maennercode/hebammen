@@ -17,7 +17,7 @@ function formatDatum(datum: string, locale = 'de-DE'): string {
   if (!datum) return '';
   const d = new Date(datum);
   if (isNaN(d.getTime())) return datum;
-  return d.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
+  return d.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Berlin' });
 }
 
 export default function Aktuelles({ preloadedData }: { preloadedData?: AktuellesEntry[] }) {
