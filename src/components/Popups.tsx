@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
+import { motion, useDragControls } from 'framer-motion';
 import { X } from 'lucide-react';
 import { FilmNachKlick } from '@/components/KlickInhalt';
 import { INHALTE } from '@/components/inhalte';
@@ -68,6 +68,18 @@ function Popup({ name }: { name: PopupName }) {
   const { t } = useI18n();
   const ref = useRef<HTMLDivElement>(null);
 
+  // Handy: Bottom-Sheet (von unten, per Griff nach unten wischbar)
+  const [mobil] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches);
+  const ziehen = useDragControls();
+
+  // Scroll-Position der Startseite merken und beim Schliessen wiederherstellen
+  useEffect(() => {
+    const y = window.scrollY;
+    return () => {
+      requestAnimationFrame(() => window.scrollTo({ top: y, behavior: 'instant' }));
+    };
+  }, []);
+
   useEffect(() => {
     const vorher = document.activeElement as HTMLElement | null;
     ref.current?.focus();
@@ -87,7 +99,7 @@ function Popup({ name }: { name: PopupName }) {
 
   const rahmen = (breite: string, titel: string, kinder: ReactNode) => (
     <div
-      className="modal fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4"
+      className="modal fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-end justify-center sm:items-center sm:p-4"
       onClick={schliessen}
     >
       <motion.div
@@ -96,11 +108,25 @@ function Popup({ name }: { name: PopupName }) {
         aria-modal="true"
         aria-label={titel}
         tabIndex={-1}
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
+        initial={mobil ? { y: '100%' } : { opacity: 0, scale: 0.95 }}
+        animate={mobil ? { y: 0 } : { opacity: 1, scale: 1 }}
+        transition={mobil ? { type: 'spring', stiffness: 380, damping: 38 } : undefined}
+        drag={mobil ? 'y' : false}
+        dragControls={ziehen}
+        dragListener={false}
+        dragConstraints={{ top: 0, bottom: 0 }}
+        dragElastic={{ top: 0, bottom: 0.6 }}
+        onDragEnd={(_, i) => { if (i.offset.y > 120 || i.velocity.y > 600) schliessen(); }}
         onClick={(e) => e.stopPropagation()}
-        className={`bg-white rounded-3xl shadow-2xl w-full outline-none ${breite}`}
+        className={`relative bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl w-full outline-none pb-[env(safe-area-inset-bottom)] sm:pb-0 ${breite}`}
       >
+        <div
+          className="absolute inset-x-0 top-0 z-20 flex h-8 touch-none justify-center pt-2 sm:hidden"
+          onPointerDown={(e) => ziehen.start(e)}
+          aria-hidden
+        >
+          <span className="h-1.5 w-10 rounded-full bg-gray-400/70 ring-1 ring-white/40" />
+        </div>
         {kinder}
       </motion.div>
     </div>
@@ -126,7 +152,7 @@ function Popup({ name }: { name: PopupName }) {
   const q = thema(name);
   const titel = t(q.titel);
   const Inhalt = INHALTE[name];
-  const spalte = 'max-h-full sm:max-h-[90dvh] overflow-hidden flex flex-col';
+  const spalte = 'max-h-[calc(100dvh-2.5rem)] sm:max-h-[90dvh] overflow-hidden flex flex-col';
 
   if (q.bild) {
     return rahmen(
