@@ -24,3 +24,12 @@ export interface TippsTricksEntry {
 export type ContentType = 'aktuelles' | 'faq' | 'tipps-tricks';
 
 export type ContentData = AktuellesEntry[] | FAQEntry[] | TippsTricksEntry[];
+
+export interface ReviewEntry {
+  name: string;
+  rating: number;
+  text: string;
+  date: string;
+  /** Von Google uebersetzter Text je Sprache (Places API, languageCode). */
+  i18n?: Record<string, { text: string; date: string }>;
+}

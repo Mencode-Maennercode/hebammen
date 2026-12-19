@@ -37,7 +37,7 @@ import HeroVideo from "@/components/HeroVideo";
 import { BASE_PATH, LOGO, asset, kontakt, links } from "@/lib/site";
 import { LANGUAGES, LOCALES, useI18n } from "@/i18n/I18nProvider";
 import { pfad } from "@/lib/themen";
-import type { AktuellesEntry } from "@/lib/content-types";
+import type { AktuellesEntry, ReviewEntry } from "@/lib/content-types";
 
 const PEXELS_IMAGES = {
   about: `${BASE_PATH}/Hebammen Bilder/Gruppe.webp`,
@@ -63,7 +63,7 @@ export default function Startseite() {
   // Dadurch ist die Seite SOFORT da – kein Live-Abruf, kein Ladebalken.
   const team = content.team;
   const aktuellesData = content.aktuelles as AktuellesEntry[];
-  const googleReviews = content.reviews;
+  const googleReviews = content.reviews as ReviewEntry[];
   const overallRating = content.overallRating || 4.9;
   const totalReviews = content.totalReviews || 0;
   const { lang: selectedLanguage, t, tc } = useI18n();
@@ -646,7 +646,8 @@ useEffect(() => {
             <div className="flex flex-wrap justify-center gap-5 md:gap-8">
               {googleReviews.map((review, index) => {
                 const isExpanded = expandedReviews.has(index);
-                const text = tc(review.text);
+                const uebersetzt = review.i18n?.[selectedLanguage];
+                const text = uebersetzt?.text ?? tc(review.text);
                 const shouldTruncate = text.length > 150;
                 const displayText = shouldTruncate && !isExpanded ? text.substring(0, 150).replace(/\s+\S*$/, '') + ' …' : text;
 
@@ -683,7 +684,7 @@ useEffect(() => {
                     )}
                     <div className="mt-auto flex flex-wrap items-baseline justify-between gap-x-4">
                       <p className="font-semibold text-gray-900">{review.name}</p>
-                      <p className="whitespace-nowrap text-sm text-gray-500">{tc(review.date)}</p>
+                      <p className="whitespace-nowrap text-sm text-gray-500">{uebersetzt?.date ?? tc(review.date)}</p>
                     </div>
                   </motion.article>
                 );

@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { Abschnitt, Rechtsseite } from '@/components/Rechtsseite';
 import { CookieEinstellungen } from '@/components/Einwilligung';
-import { emailBeiIonos, kontakt, links } from '@/lib/site';
+import { Gelb, Neu, Weg } from '@/components/Entwurf';
+import { BASE_PATH, emailBeiIonos, kontakt, links } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Datenschutz | Hebammen am Marienhospital Bonn',
@@ -27,7 +28,9 @@ const ABSCHNITTE: { id: string; titel: string; inhalt: ReactNode }[] = [
     inhalt: (
       <>
         <ul className="list-disc space-y-2 ps-5">
-          <li>Wir werten Ihren Besuch nicht aus und setzen keine Cookies für Statistik oder Werbung.</li>
+          <li>
+            Wir werten Ihren Besuch nicht aus und setzen keine Cookies für Statistik oder Werbung.
+          </li>
           <li>
             Schriften, Bilder, das Hintergrundvideo, unsere Instagram-Vorschau und die Google-Bewertungen liefern wir
             vom eigenen Webspace aus. Dabei entsteht keine Verbindung zu Google oder Meta.
@@ -40,8 +43,8 @@ const ABSCHNITTE: { id: string; titel: string; inhalt: ReactNode }[] = [
         </ul>
         <p>
           Diese Erklärung gilt für den Besuch dieser Website, für die Kontaktaufnahme mit uns, für Bewerbungen und für
-          unsere Profile bei Instagram und YouTube. Sie gilt nicht für die Verarbeitung Ihrer Daten im Rahmen der
-          Behandlung selbst.
+          unsere Profile bei Instagram und YouTube. <Gelb hinweis="Frage: Gibt es für die Behandlung (Aufnahmebogen, Aushang) eine eigene Information nach Art. 13 DSGVO? Wenn nein, fehlt sie, und dieser Ausschluss lässt Patientinnen ohne Information.">Sie gilt nicht für die Verarbeitung Ihrer Daten im Rahmen der
+          Behandlung selbst.</Gelb>
         </p>
       </>
     ),
@@ -59,10 +62,20 @@ const ABSCHNITTE: { id: string; titel: string; inhalt: ReactNode }[] = [
           <br />
           {kontakt.plz} {kontakt.ort}
           <br />
-          Telefon: <a href={`tel:${kontakt.termine.tel}`}>{kontakt.termine.anzeige}</a>
+          Telefon:{' '}
+          <Gelb hinweis="Frage: Hier steht 0228 505 2201 (Sprechstunde), im Impressum 505 2205 (Kreißsaal). Welche Nummer soll in beiden stehen? Beide Seiten sollten dieselbe nennen.">
+            <a href={`tel:${kontakt.termine.tel}`}>{kontakt.termine.anzeige}</a>
+          </Gelb>
           <br />
           E-Mail: <a href={`mailto:${kontakt.email}`}>{kontakt.email}</a>
         </p>
+        <Neu hinweis="Art. 13 Abs. 1 lit. a DSGVO verlangt Angaben zum Vertreter der Verantwortlichen. Das Impressum nennt die Vertretung bisher auch nicht." block>
+          Vertreten wird die Partnerschaft durch die Partnerinnen (Angaben im{' '}
+          <a href={`${BASE_PATH}/impressum/`}>Impressum</a>).
+        </Neu>
+        <Gelb hinweis="Frage: Muss eine Datenschutzbeauftragte benannt werden? Mehr als 20 Personen und Gesundheitsdaten (§ 38 BDSG, Art. 37 DSGVO) sprechen dafür. Wenn ja: Wer (Interessenkonflikt Art. 38 Abs. 6 DSGVO bei einer Partnerin)? Wenn nein: Satz 'nicht benannt, weil …' ergänzen. Der Abschnitt hängt davon ab." block>
+          Datenschutzbeauftragte Person: [Name und Kontaktdaten oder Hinweis, dass keine benannt werden muss]
+        </Gelb>
       </>
     ),
   },
@@ -101,47 +114,12 @@ const ABSCHNITTE: { id: string; titel: string; inhalt: ReactNode }[] = [
     ),
   },
   {
-    id: 'cloudflare',
-    titel: 'Schutz und Auslieferung über Cloudflare',
-    inhalt: (
-      <>
-        <p>
-          Zwischen Ihrem Browser und unserem Webspace steht das Netz der Cloudflare, Inc., 101 Townsend Street, San
-          Francisco, CA 94107, USA. Alle Aufrufe dieser Website laufen darüber. Cloudflare wehrt Angriffe ab, liefert
-          Dateien schneller aus und verwaltet die Adresseinträge (DNS) unserer Domain.
-        </p>
-        <p>
-          Cloudflare verarbeitet dabei Ihre IP-Adresse, Datum und Uhrzeit, die aufgerufene Adresse, Angaben zu Browser
-          und Betriebssystem sowie sicherheitsbezogene Verbindungsdaten. Damit Cloudflare Angriffe erkennen kann, wird die
-          Verschlüsselung dort kurz aufgehoben und für den Weg zu unserem Webspace neu aufgebaut. E-Mails an uns laufen
-          nicht über Cloudflare.
-        </p>
-        <p>
-          Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren, schnellen und ausfallsicheren Website
-          (Art. 6 Abs. 1 lit. f DSGVO). Cloudflare arbeitet für uns als Auftragsverarbeiter nach Art. 28 DSGVO. Grundlage
-          ist der{' '}
-          <Extern href="https://www.cloudflare.com/cloudflare-customer-dpa/">Auftragsverarbeitungsvertrag von Cloudflare</Extern>.
-        </p>
-        <p>
-          Cloudflare betreibt Server weltweit, in der Regel antwortet ein Standort in Ihrer Nähe. Daten können aber auch in
-          die USA gelangen. Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO). Ergänzend
-          gelten die Standardvertragsklauseln der Europäischen Kommission (Art. 46 DSGVO). Mehr dazu in der{' '}
-          <Extern href="https://www.cloudflare.com/de-de/privacypolicy/">Datenschutzrichtlinie von Cloudflare</Extern>.
-        </p>
-        <p>
-          Hält Cloudflare einen Aufruf für verdächtig, kann es eine Sicherheitsprüfung anzeigen und dafür technisch
-          notwendige Cookies setzen (siehe Abschnitt „Cookies und Speicher in Ihrem Browser“).
-        </p>
-      </>
-    ),
-  },
-  {
     id: 'kontakt',
     titel: 'Kontakt per E-Mail oder Telefon',
     inhalt: (
       <>
         <p>
-          Wenn Sie uns schreiben oder anrufen, verarbeiten wir Ihre Angaben (zum Beispiel Name, Kontaktdaten, Anliegen),
+          Wenn Sie uns schreiben oder <Gelb hinweis="Frage: Die Nummer gehört zur Telefonanlage des St. Marien-Hospitals. Verarbeitet das Krankenhaus die Anrufe (Anrufliste, Weiterleitung) oder nur wir? Falls das Krankenhaus beteiligt ist, gehört ein Satz dazu.">anrufen</Gelb>, verarbeiten wir Ihre Angaben (zum Beispiel Name, Kontaktdaten, Anliegen),
           um Ihre Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn es um eine Behandlung oder
           deren Vorbereitung geht. In allen anderen Fällen ist es unser berechtigtes Interesse an der Beantwortung
           (Art. 6 Abs. 1 lit. f DSGVO).
@@ -156,11 +134,11 @@ const ABSCHNITTE: { id: string; titel: string; inhalt: ReactNode }[] = [
           deshalb keine Befunde oder ausführlichen medizinischen Angaben per E-Mail, sondern rufen Sie uns an.
         </p>
         <p>
-          Unsere E-Mail-Postfächer liegen bei der netcup GmbH (siehe Abschnitt „Hosting und Server-Logfiles“).
+          <Weg hinweis="Gestrichen: Der Anbieter der Postfächer muss hier nicht stehen, es gibt kein Formular, und netcup ist oben schon genannt. Bis zum Umzug wäre der Satz außerdem falsch.">Unsere E-Mail-Postfächer liegen bei der netcup GmbH (siehe Abschnitt „Hosting und Server-Logfiles“).</Weg>
           {emailBeiIonos && (
             <>
-              {' '}Bis der Umzug unserer Postfächer abgeschlossen ist, werden E-Mails noch von der IONOS SE, Elgendorfer
-              Straße 57, 56410 Montabaur, verarbeitet (
+              {' '}<Weg hinweis="Gestrichen: Der Umzug zu netcup geschieht zeitnah, und der Anbieter der Postfächer muss hier nicht stehen. Danach emailBeiIonos in site.ts entfernen.">Bis der Umzug unserer Postfächer abgeschlossen ist, werden E-Mails noch von der IONOS SE, Elgendorfer
+              Straße 57, 56410 Montabaur, verarbeitet</Weg> (
               <Extern href="https://www.ionos.de/terms-gtc/datenschutzerklaerung/">Datenschutzerklärung von IONOS</Extern>
               ).
             </>
@@ -185,8 +163,8 @@ const ABSCHNITTE: { id: string; titel: string; inhalt: ReactNode }[] = [
           Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, bei einem Beschäftigungsverhältnis zusätzlich § 26 BDSG.
         </p>
         <p>
-          Zugriff haben nur die Personen in unserem Team, die am Auswahlverfahren beteiligt sind. Kommt keine
-          Zusammenarbeit zustande, löschen wir Ihre Unterlagen spätestens sechs Monate nach der Absage. Bis dahin brauchen
+          Zugriff haben nur die Personen in unserem Team, die am Auswahlverfahren beteiligt sind. <Gelb hinweis="Frage: Sind sechs Monate die Frist, die Sie wirklich wollen? Sie ist unser Vorschlag und muss zur Praxis passen. Und: Bewerben sich Hebammen auch auf anderem Weg (Post, Portal)? Dann auch dort nennen.">Kommt keine
+          Zusammenarbeit zustande, löschen wir Ihre Unterlagen spätestens sechs Monate nach der Absage.</Gelb> Bis dahin brauchen
           wir sie, um uns gegen mögliche Ansprüche verteidigen zu können (berechtigtes Interesse, Art. 6 Abs. 1 lit. f
           DSGVO). Länger bewahren wir sie nur mit Ihrer Einwilligung auf.
         </p>
@@ -244,7 +222,7 @@ const ABSCHNITTE: { id: string; titel: string; inhalt: ReactNode }[] = [
     inhalt: (
       <>
         <p>
-          Ihre Einwilligung ist freiwillig. Ohne sie bleiben nur Karte und Film ausgeblendet, alles andere können Sie
+          Ihre Einwilligung ist freiwillig. <Neu hinweis="Das Banner bündelt Karte und Film in einem Knopf. Der Text sagt das bisher nicht ausdrücklich, Einwilligungen müssen aber verständlich sein (Art. 7 Abs. 2 DSGVO).">Mit „Akzeptieren“ stimmen Sie Google Maps und YouTube gemeinsam zu. Möchten Sie nur einen Inhalt laden, klicken Sie direkt auf „Karte laden“ oder „Film abspielen“.</Neu> <Gelb hinweis="Frage: Genügt es, dass 'Akzeptieren' beide Dienste zugleich freigibt und man einzeln nur per Klick auf den Inhalt wählen kann? Oder braucht es zwei getrennte Schalter im Banner? Bitte rechtlich prüfen lassen.">Ohne sie bleiben nur Karte und Film ausgeblendet,</Gelb> alles andere können Sie
           uneingeschränkt nutzen. Sie können die Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen: Öffnen Sie
           die <CookieEinstellungen className="text-brand underline underline-offset-2" /> und wählen Sie „Ablehnen“. Haben
           Sie nur einen einzelnen Inhalt per Klick geladen, genügt es, die Seite neu zu laden. Cookies, die Google bereits
@@ -271,9 +249,9 @@ const ABSCHNITTE: { id: string; titel: string; inhalt: ReactNode }[] = [
         </p>
         <p>
           <strong>Wenn Sie uns bei Google bewertet haben,</strong> verarbeiten wir dabei den von Ihnen gewählten
-          Anzeigenamen, die Sternezahl, den Text und das ungefähre Alter der Bewertung. Für die anderen Sprachfassungen
-          lassen wir den Text ohne Ihren Namen mit dem Dienst Google Gemini übersetzen. Rechtsgrundlage ist unser
-          berechtigtes Interesse, Erfahrungen mit unserer Arbeit sichtbar zu machen (Art. 6 Abs. 1 lit. f DSGVO). Möchten
+          Anzeigenamen, die Sternezahl, den Text und das ungefähre Alter der Bewertung. <Weg hinweis="Gestrichen: Die Übersetzungen liefert jetzt Google selbst mit den Bewertungen (Places-Schnittstelle). Es geht nichts mehr an Gemini.">Für die anderen Sprachfassungen
+          lassen wir den Text ohne Ihren Namen mit dem Dienst Google Gemini übersetzen.</Weg> <Gelb hinweis="Frage: Trägt das berechtigte Interesse, wenn der Text Angaben zur Geburt enthält (Gesundheitsdaten, Art. 9)? Greift Art. 9 Abs. 2 lit. e (offensichtlich öffentlich gemacht)? Außerdem: Erlauben die Nutzungsbedingungen der Google-Schnittstelle das Speichern der Bewertungen, und braucht es den Hinweis nach § 5b Abs. 3 UWG? Bitte rechtlich prüfen lassen.">Rechtsgrundlage ist unser
+          berechtigtes Interesse, Erfahrungen mit unserer Arbeit sichtbar zu machen (Art. 6 Abs. 1 lit. f DSGVO).</Gelb> Möchten
           Sie hier nicht erscheinen, genügt eine Nachricht an{' '}
           <a href={`mailto:${kontakt.email}`}>{kontakt.email}</a>. Löschen Sie Ihre Bewertung bei Google, entfällt sie mit
           einer der nächsten Aktualisierungen auch hier.
@@ -333,12 +311,23 @@ const ABSCHNITTE: { id: string; titel: string; inhalt: ReactNode }[] = [
     id: 'pflege',
     titel: 'So pflegen wir die Inhalte',
     inhalt: (
-      <p>
-        Texte und Bilder für Team, Neuigkeiten und häufige Fragen verwalten wir in Google Sheets und Google Drive. Den
-        Programmcode und die fertigen Inhalte speichern wir bei GitHub (GitHub, Inc., USA), von dort gelangen sie auf
-        unseren Webspace. Beides geschieht unabhängig von Ihrem Besuch. Daten der Besucherinnen und Besucher dieser Website
-        werden dabei weder an Google noch an GitHub übermittelt.
-      </p>
+      <>
+        <p>
+          <Weg hinweis="Gestrichen: Betrifft nur Texte und Bilder, keine Besucherdaten (Google Sheets und Drive laufen über Ihr Konto, das Team hat Zugriff). Besucherinnen brauchen das nicht zu wissen. GitHub steht im neuen Absatz darunter.">
+            Texte und Bilder für Team, Neuigkeiten und häufige Fragen verwalten wir in Google Sheets und Google Drive. Den
+            Programmcode und die fertigen Inhalte speichern wir bei GitHub (GitHub, Inc., USA), von dort gelangen sie auf
+            unseren Webspace.
+          </Weg>{' '}{' '}
+          Beides geschieht unabhängig von Ihrem Besuch. Daten der Besucherinnen und Besucher dieser Website
+          werden dabei weder an Google noch an GitHub übermittelt.
+        </p>
+        <Neu hinweis="Die Seite zeigt Namen, Fotos und Vorstellungstexte von 27 Hebammen, und das GitHub-Verzeichnis (Mencode-Maennercode/hebammen) ist öffentlich, auch frühere Fassungen. Dafür fehlt bisher jede Information und Rechtsgrundlage (Art. 13 DSGVO, § 26 Abs. 2 BDSG). Schriftliche Einwilligungen der Abgebildeten liegen bisher nicht vor." block>
+          <strong>Unser Team:</strong> Auf der Website zeigen wir Namen, Fotos und Vorstellungen unserer Hebammen. Grundlage
+          ist deren freiwillige Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 26 Abs. 2 BDSG). Sie kann jederzeit mit Wirkung
+          für die Zukunft widerrufen werden. Die fertigen Inhalte liegen in einem öffentlich einsehbaren Verzeichnis bei
+          GitHub (GitHub, Inc., USA).
+        </Neu>
+      </>
     ),
   },
   {
@@ -352,17 +341,21 @@ const ABSCHNITTE: { id: string; titel: string; inhalt: ReactNode }[] = [
             <strong>hebammen-einwilligung</strong> (lokaler Speicher): merkt sich, ob Sie im Cookie-Banner akzeptiert oder
             abgelehnt haben. Bleibt, bis Sie die Websitedaten in Ihrem Browser löschen.
           </li>
-        </ul>
-        <p>
-          Zur Abwehr von Angriffen kann Cloudflare technisch notwendige Cookies setzen (ebenfalls § 25 Abs. 2 Nr. 2 TDDDG):
-        </p>
-        <ul className="list-disc space-y-2 ps-5">
           <li>
-            <strong>__cf_bm</strong>: unterscheidet Menschen von automatisierten Zugriffen, läuft 30 Minuten nach der
-            letzten Aktivität ab.
+            <Neu hinweis="Diese vier Werte legt die Website tatsächlich im lokalen Speicher ab (ThemeSwitcher.tsx, HeroVideo.tsx), sie fehlten in der Liste. Der Satz davor behauptet aber, es gäbe nur Ihre Entscheidungen. Alle vier sind Wahlmöglichkeiten der Besucherin bzw. ein Merker, nichts davon wird übertragen.">
+              <strong>hebammen-theme</strong>: merkt sich das von Ihnen gewählte Farbdesign.
+            </Neu>
           </li>
           <li>
-            <strong>cf_clearance</strong>: merkt sich, dass eine Sicherheitsprüfung bestanden wurde.
+            <Neu hinweis="Siehe vorigen Punkt: tatsächlich gesetzt in HeroVideo.tsx und ThemeSwitcher.tsx.">
+              <strong>hebammen-vfilter</strong> und <strong>hebammen-video</strong>: merken sich Farbe oder Schwarzweiß und das
+              gewählte Hintergrundvideo.
+            </Neu>
+          </li>
+          <li>
+            <Neu hinweis="Siehe vorigen Punkt: tatsächlich gesetzt in ThemeSwitcher.tsx.">
+              <strong>hebammen-hint</strong>: merkt sich, dass Sie den Hinweis zur Designauswahl schon gesehen haben.
+            </Neu>
           </li>
         </ul>
         <p>
@@ -419,8 +412,8 @@ const ABSCHNITTE: { id: string; titel: string; inhalt: ReactNode }[] = [
     titel: 'Änderungen dieser Erklärung',
     inhalt: (
       <p>
-        Wir passen diese Erklärung an, wenn sich die Website oder die Rechtslage ändert. Es gilt die hier veröffentlichte
-        Fassung.
+        Wir passen diese Erklärung an, wenn sich die Website oder die Rechtslage ändert. <Gelb hinweis="Frage: Die Website gibt es in mehreren Sprachen, diese Erklärung nur auf Deutsch. Ist eine Übersetzung nötig oder genügt der Hinweis, dass die deutsche Fassung gilt? Bitte rechtlich prüfen lassen.">Es gilt die hier veröffentlichte
+        Fassung.</Gelb>
       </p>
     ),
   },
@@ -429,6 +422,12 @@ const ABSCHNITTE: { id: string; titel: string; inhalt: ReactNode }[] = [
 export default function DatenschutzSeite() {
   return (
     <Rechtsseite titel="Datenschutzerklärung" stand="Stand: Dezember 2026">
+      <p className="rounded-xl bg-gray-100 p-3 text-sm text-gray-800">
+        Entwurf, Maus über die Markierung für den Grund:{' '}
+        <span className="rounded bg-yellow-200 px-1">Frage offen</span>{' '}
+        <span className="rounded bg-green-200 px-1">ergänzt</span>{' '}
+        <span className="rounded bg-red-100 px-1 text-gray-500 line-through">gestrichen</span>
+      </p>
       <nav aria-label="Inhalt" className="border-b border-gray-100 pb-6">
         <ol className="list-decimal ps-6 text-gray-700 sm:columns-2 sm:gap-10">
           {ABSCHNITTE.map((a) => (

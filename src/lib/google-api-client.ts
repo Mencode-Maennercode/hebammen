@@ -43,6 +43,8 @@ interface ReviewEntry {
   rating: number;
   text: string;
   date: string;
+  /** Von Google uebersetzter Text je Sprache (Places API, languageCode). */
+  i18n?: Record<string, { text: string; date: string }>;
 }
 
 interface ContentPayload {

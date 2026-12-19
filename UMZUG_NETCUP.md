@@ -19,23 +19,13 @@
 
 1. `npm run build`, danach `npm run seo:check`.
 2. Den **Inhalt** von `out/` in das Webverzeichnis der Domain laden. Im FTP-Programm versteckte Dateien einblenden: **`.htaccess` muss mit**, sonst fehlen alle Weiterleitungen.
-3. DNS umstellen (siehe „Cloudflare“), dann im Netcup-Panel das Let's-Encrypt-Zertifikat für die Adresse mit und ohne `www` anlegen. Erst danach ist die Seite erreichbar, denn die `.htaccess` leitet immer auf `https` um.
+3. DNS bei Netcup umstellen (kein Cloudflare), dann im Netcup-Panel das Let's-Encrypt-Zertifikat für die Adresse mit und ohne `www` anlegen. Erst danach ist die Seite erreichbar, denn die `.htaccess` leitet immer auf `https` um.
 4. Prüfen:
    - `http://hebammen-marienhospital-bonn.de` landet auf `https://www.…`
    - `/film`, `/über-uns`, `/während-der-geburt` und `/betreuung` leiten weiter
    - eine Testmail an info@ kommt an
    - Meldet der Browser „zu viele Weiterleitungen“, den Block „Nur eine Adresse“ in der `.htaccess` prüfen.
 5. Vercel und GitHub Pages abschalten. Wix erst kündigen, wenn Seite **und** E-Mail laufen.
-
-## Cloudflare
-
-Die Datenschutzerklärung nennt Cloudflare bereits. Geht die Seite ohne Cloudflare live, den Abschnitt dort vorerst entfernen.
-
-- Nameserver der Domain auf Cloudflare stellen. Die Einträge aus „Vorher“ dann dort anlegen statt bei Netcup.
-- Nur die Website (`@` und `www`) über den Proxy leiten (orange Wolke). MX, Autodiscover und alle Mail-Einträge auf „Nur DNS“.
-- SSL/TLS auf **Full (strict)**. Das Zertifikat bei Netcup muss vorher gültig sein.
-- Ausgeschaltet lassen: Web Analytics, Zaraz, Rocket Loader, E-Mail-Verschleierung. Sie laden eigene Skripte, die in der Datenschutzerklärung nicht stehen.
-- KI-Crawler nicht blockieren und keine von Cloudflare verwaltete `robots.txt`, sonst wirkt die `llms.txt` nicht.
 
 ## E-Mail und Domain zu Netcup
 
@@ -45,7 +35,7 @@ Reihenfolge: erst Website, dann E-Mail, zuletzt die Domain selbst. So ist nie al
 2. Alte E-Mails per IMAP von IONOS zu Netcup kopieren.
 3. MX, SPF, DKIM und Autodiscover auf die Werte aus dem Netcup-Panel ändern. Den SPF-Eintrag ersetzen, nicht einen zweiten anlegen.
 4. Testmails in beide Richtungen schicken. Die IONOS-Postfächer noch etwa zwei Wochen behalten und dort auf Nachzügler prüfen.
-5. Domain umziehen: Beim jetzigen Verwalter den AuthInfo-Code anfordern und bei Netcup eingeben. Vorher prüfen, dass die Nameserver danach weiter auf Cloudflare zeigen.
+5. Domain umziehen: Beim jetzigen Verwalter den AuthInfo-Code anfordern und bei Netcup eingeben. Danach die DNS-Einträge bei Netcup anlegen.
 6. Wix und IONOS erst kündigen, wenn Website, E-Mail und Domain bei Netcup laufen.
 
 ## Danach

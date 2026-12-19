@@ -48,7 +48,7 @@ export function Rechtsseite({ titel, stand, children }: { titel: string; stand?:
   );
 }
 
-export function Abschnitt({ titel, id, children }: { titel: string; id?: string; children: ReactNode }) {
+export function Abschnitt({ titel, id, children }: { titel: ReactNode; id?: string; children: ReactNode }) {
   return (
     <section id={id} className="scroll-mt-24 space-y-3 border-b border-gray-100 pb-6 last:border-0 last:pb-0">
       <h2 className="text-xl font-bold text-gray-900 hyphens-auto md:text-2xl">{titel}</h2>

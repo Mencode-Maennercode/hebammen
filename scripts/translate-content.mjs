@@ -86,7 +86,7 @@ function collect(content) {
   const add = (v) => typeof v === 'string' && /\p{L}/u.test(v) && set.add(v.trim());
   for (const f of content.faq ?? []) { add(f.kategorie); add(f.frage); add(f.antwort); }
   for (const a of content.aktuelles ?? []) { add(a.titel); add(a.text); add(a.kategorie); }
-  for (const r of content.reviews ?? []) { add(r.text); add(r.date); }
+  // Bewertungen uebersetzt Google selbst (Places API), sie gehen nicht an Gemini.
   return [...set];
 }
 

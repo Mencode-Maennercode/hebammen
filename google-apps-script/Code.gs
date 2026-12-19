@@ -591,10 +591,11 @@ function levenshtein_(a, b) {
 // ----------------------------------------------------------------------------
 //  GOOGLE-BEWERTUNGEN (Places API New)
 // ----------------------------------------------------------------------------
-function fetchReviews_(cfg) {
-  var empty = { reviews: [], overallRating: 0, totalReviews: 0 };
-  if (!cfg.PLACES_API_KEY) return empty;
+var REVIEW_LANGS_ = ['en', 'tr', 'ar', 'ru', 'pl', 'fr', 'es'];
 
+// Google liefert Bewertungstext und Datum auf Wunsch gleich uebersetzt (languageCode).
+// So muessen die Bewertungen nicht an einen anderen Dienst zum Uebersetzen gehen.
+function searchPlace_(cfg, lang) {
   var response = UrlFetchApp.fetch('https://places.googleapis.com/v1/places:searchText', {
     method: 'post',
     contentType: 'application/json',
@@ -605,7 +606,7 @@ function fetchReviews_(cfg) {
     },
     payload: JSON.stringify({
       textQuery: cfg.PLACES_QUERY,
-      languageCode: 'de',
+      languageCode: lang,
     }),
   });
 
@@ -614,17 +615,39 @@ function fetchReviews_(cfg) {
   }
 
   var data = JSON.parse(response.getContentText());
-  if (!data.places || data.places.length === 0) return empty;
+  return data.places && data.places.length ? data.places[0] : null;
+}
 
-  var place = data.places[0];
+function fetchReviews_(cfg) {
+  var empty = { reviews: [], overallRating: 0, totalReviews: 0 };
+  if (!cfg.PLACES_API_KEY) return empty;
+
+  var place = searchPlace_(cfg, 'de');
+  if (!place) return empty;
+
   var reviews = (place.reviews || []).map(function (r) {
     return {
       name: (r.authorAttribution && r.authorAttribution.displayName) || 'Anonym',
       rating: r.rating || 5,
       text: (r.text && r.text.text) || (r.originalText && r.originalText.text) || '',
       date: r.relativePublishTimeDescription || 'Kürzlich',
+      publishTime: r.publishTime || '',
+      i18n: {},
     };
   }).filter(function (r) { return r.text; });
+
+  REVIEW_LANGS_.forEach(function (lang) {
+    try {
+      var p = searchPlace_(cfg, lang);
+      ((p && p.reviews) || []).forEach(function (r) {
+        var ziel = reviews.filter(function (x) { return x.publishTime && x.publishTime === r.publishTime && x.name === ((r.authorAttribution && r.authorAttribution.displayName) || 'Anonym'); })[0];
+        var text = (r.text && r.text.text) || '';
+        if (ziel && text) ziel.i18n[lang] = { text: text, date: r.relativePublishTimeDescription || ziel.date };
+      });
+    } catch (err) {
+      Logger.log('Bewertungen ' + lang + ': ' + err);
+    }
+  });
 
   return {
     reviews: reviews,
