@@ -1,0 +1,58 @@
+# Netcup / Apache. Versteckte Datei: beim Hochladen mit uebertragen!
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Zertifikatspruefung (Let's Encrypt) nie umleiten
+RewriteRule ^\.well-known/acme-challenge/ - [L]
+
+# Alte Wix-Adressen -> neue Seiten, direkt auf die Endadresse (ein Sprung)
+RewriteRule ^während-der-geburt/?$ https://www.hebammen-marienhospital-bonn.de/waehrend-der-geburt/ [R=301,L]
+RewriteRule ^film/?$ https://www.hebammen-marienhospital-bonn.de/waehrend-der-geburt/ [R=301,L]
+RewriteRule ^über-uns/?$ https://www.hebammen-marienhospital-bonn.de/ueber-uns/ [R=301,L]
+RewriteRule ^betreuung/?$ https://www.hebammen-marienhospital-bonn.de/#leistungen [R=301,L,NE]
+RewriteRule ^(vor-der-geburt|nach-der-geburt|faq|hebammenliste|bewerbung|kontakt|impressum|datenschutz)$ https://www.hebammen-marienhospital-bonn.de/$1/ [R=301,L]
+RewriteRule ^pages-sitemap\.xml$ https://www.hebammen-marienhospital-bonn.de/sitemap.xml [R=301,L]
+
+# Nur eine Adresse: https://www.…
+# HTTPS gilt auch, wenn ein vorgeschalteter nginx-Proxy die Verschluesselung beendet
+RewriteCond %{HTTP_HOST} ^(www\.)?hebammen-marienhospital-bonn\.de$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^(.*)$ https://www.hebammen-marienhospital-bonn.de/$1 [R=301,L]
+RewriteCond %{HTTP_HOST} ^hebammen-marienhospital-bonn\.de$ [NC]
+RewriteRule ^(.*)$ https://www.hebammen-marienhospital-bonn.de/$1 [R=301,L]
+</IfModule>
+
+<IfModule mod_mime.c>
+AddType image/avif .avif
+AddType image/webp .webp
+AddType video/mp4 .mp4
+AddType font/woff2 .woff2
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript text/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+Header set X-Frame-Options "SAMEORIGIN"
+# Seiten immer frisch, damit neue Inhalte sofort ankommen
+<FilesMatch "\.(html|txt|xml)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+<FilesMatch "\.(avif|webp|jpe?g|png|svg|ico|mp4)$">
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+# Schriften, Skripte und Stile tragen einen Pruefwert im Namen
+<FilesMatch "\.(js|css|woff2)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+</IfModule>
