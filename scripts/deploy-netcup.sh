@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Nur fuer den Notfall. Im Alltag holt Netcup den Branch "netcup" selbst (Web-Panel, Git).
 # Laedt den fertigen Ordner out/ per SSH in das Webverzeichnis bei Netcup.
 # Aufruf: bash scripts/deploy-netcup.sh [Pfad zum SSH-Schluessel]
 # Erst kommen alle neuen Dateien an, dann werden sie eingespielt (Bilder und Skripte vor den
