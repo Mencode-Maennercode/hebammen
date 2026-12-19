@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Abschnitt, Rechtsseite } from '@/components/Rechtsseite';
 import { Gelb, Neu, Weg } from '@/components/Entwurf';
+import { EntwurfFenster } from '@/components/EntwurfFenster';
 import { kontakt, links } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -73,6 +74,7 @@ const PEXELS = [
 export default function ImpressumSeite() {
   return (
     <Rechtsseite titel="Impressum">
+      <EntwurfFenster />
       <p className="rounded-xl bg-gray-100 p-3 text-sm text-gray-800">
         Entwurf, Maus über die Markierung für den Grund:{' '}
         <span className="rounded bg-yellow-200 px-1">fraglich</span>{' '}
