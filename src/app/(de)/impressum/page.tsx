@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
 import { Abschnitt, Rechtsseite } from '@/components/Rechtsseite';
+import { Gelb, Neu, Weg } from '@/components/Entwurf';
 import { kontakt, links } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -9,22 +9,6 @@ export const metadata: Metadata = {
   robots: { index: true, follow: false },
 };
 
-/**
- * Entwurfs-Markierungen (vor Veroeffentlichung alle entfernen, Weg-Teile loeschen):
- * Gelb = fraglich, Neu (gruen) = ergaenzt, Weg (rot, durchgestrichen) = gestrichen.
- */
-type Mark = { hinweis: string; children: ReactNode; block?: boolean };
-function markiere(klasse: string, { hinweis, children, block }: Mark) {
-  const Tag = block ? 'div' : 'span';
-  return (
-    <Tag title={hinweis} tabIndex={0} className={`cursor-help rounded px-1 ${klasse}`}>
-      {children}
-    </Tag>
-  );
-}
-const Gelb = (p: Mark) => markiere('bg-yellow-200 text-gray-900', p);
-const Neu = (p: Mark) => markiere('bg-green-200 text-gray-900', p);
-const Weg = (p: Mark) => markiere('bg-red-100 text-gray-500 line-through', p);
 
 const NUR_AUF_WEBSITE = [
   'El Khawaga, Amira', 'Stomps, Felicitas', 'Sambale, Julia', 'von Johnston, Leonie', 'Lüpertz, Tina', 'Wilke, Tina',
@@ -64,6 +48,25 @@ const REGELUNGEN = [
     name: 'Hebammengebührenordnung Nordrhein-Westfalen (HebGO NRW)',
     url: 'https://recht.nrw.de/lrgv/rechtsverordnung/01112025-hebammengebuehrenordnung-nordrhein-westfalen/',
     quelle: 'recht.nrw.de',
+  },
+];
+
+/** Quellen am 18.12.2026 mit den Dateien auf der Website verglichen. */
+const PEXELS = [
+  {
+    motiv: 'Hintergrundvideo der Startseite mit Standbild',
+    von: 'Kampus Production',
+    url: 'https://www.pexels.com/video/close-up-video-of-a-newborn-baby-holding-a-finger-7918430/',
+  },
+  {
+    motiv: 'Mutter mit Neugeborenem am Fenster',
+    von: 'Alexander Mass',
+    url: 'https://www.pexels.com/photo/mother-and-baby-bonding-in-sunlit-room-32196687/',
+  },
+  {
+    motiv: 'Mutter mit Neugeborenem auf dem Sofa',
+    von: 'Helena Lopes',
+    url: 'https://www.pexels.com/photo/a-woman-is-sitting-on-a-couch-with-a-baby-27176795/',
   },
 ];
 
@@ -140,16 +143,11 @@ export default function ImpressumSeite() {
           Dieses Impressum gilt für diese Website (
           <Weg hinweis="Gestrichen: Die Adresse lautet mit www.">hebammen-marienhospital-bonn.de</Weg>
           <Neu hinweis="Ergänzt: tatsächliche Adresse der Website.">www.hebammen-marienhospital-bonn.de</Neu>) und für
-          folgende Profile:
+          folgendes Profil:
         </p>
         <ul className="list-disc space-y-1 ps-5">
           <li>
             Instagram: <a href={links.instagram} target="_blank" rel="noopener noreferrer">{links.instagramHandle}</a>
-          </li>
-          <li>
-            <Gelb hinweis="Im alten Impressum stand nur Instagram. YouTube ist neu: Gibt es den Kanal, wer betreut ihn, und decken die redaktionell Verantwortlichen ihn ab? Sonst Zeile löschen.">
-              YouTube: <a href={links.youtubeKanal} target="_blank" rel="noopener noreferrer">{kontakt.name}</a>
-            </Gelb>
           </li>
         </ul>
       </Abschnitt>
@@ -233,18 +231,24 @@ export default function ImpressumSeite() {
         </Abschnitt>
       </Neu>
 
-      <Neu hinweis="Ergänzt: Die Fotografin muss bei ihren Porträts genannt werden." block>
+      <Neu hinweis="Ergänzt: Die Fotografin muss bei ihren Porträts genannt werden. Die Pexels-Urheber stehen auf Wunsch freiwillig dabei (Pexels verlangt keine Nennung). Das Platzhalterbild ist in Gebrauch (Beitrag „Neue Website“ hat kein eigenes Foto)." block>
         <Abschnitt titel="Bildnachweis">
-          <p>
-            Porträts von 19 Teammitgliedern: © Myriam Kemper,{' '}
-            <a href="https://www.myriam-kemper.de" target="_blank" rel="noopener noreferrer">www.myriam-kemper.de</a>
-          </p>
+          <ul className="list-disc space-y-2 ps-5">
+            <li>
+              Porträts von 19 Teammitgliedern: © Myriam Kemper,{' '}
+              <a href="https://www.myriam-kemper.de" target="_blank" rel="noopener noreferrer">www.myriam-kemper.de</a>
+            </li>
+            {PEXELS.map((b) => (
+              <li key={b.url}>
+                {b.motiv}:{' '}
+                <a href={b.url} target="_blank" rel="noopener noreferrer">{b.von} / Pexels</a>
+              </li>
+            ))}
+            <li>Platzhalterbild bei Neuigkeiten ohne eigenes Foto: mit künstlicher Intelligenz erzeugt (Krea)</li>
+          </ul>
         </Abschnitt>
       </Neu>
 
-      <Weg hinweis="Gestrichen aus dem Entwurf (nicht nötig): allgemeiner Urheberrechts-Absatz, Pexels-Nachweise (Pexels verlangt keine Nennung), Zeile „Übrige Teamfotos … © Hebammen am Marienhospital Bonn“, Hinweis auf KI-Platzhalterbild und der „Stand: Dezember 2026“." block>
-        Urheberrecht und Bildnachweise: Pexels (3 Motive), eigene Fotos, KI-Platzhalterbild, Stand: Dezember 2026
-      </Weg>
     </Rechtsseite>
   );
 }
