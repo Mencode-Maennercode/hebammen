@@ -1,5 +1,17 @@
 # Umzug von Wix zu Netcup (24.12.2026)
 
+## Stand 19.12.2026 (geht bei Widerspruch den Abschnitten unten vor)
+
+- Am 24.12. **nur** die Website umstellen, und zwar in der Wix-DNS-Verwaltung: A-Einträge (`@`) auf `159.195.152.71`, `www` auf denselben Server. Nameserver, MX und SPF bleiben, die E-Mail läuft weiter über IONOS.
+- Netcup erlaubt für externe Domains keine eigenen Nameserver. Die Domain ist bei IONOS registriert, als Inklusiv-Domain des Mailvertrags: **IONOS erst kündigen, wenn Domain und Mail umgezogen sind.**
+- Externe Domain ist bei Netcup bestätigt und dem Webhosting zugewiesen, der Prüf-TXT steht bei Wix. Er muss bei jedem DNS-Umzug mit.
+- Externe Domain bei Netcup **nie löschen**: Webspace und Postfächer gehen mit verloren. Vor dem Domain-Umzug beim Netcup-Support klären, wie aus der externen eine eigene Domain wird.
+- Mail-Dienst der Domain bei Netcup steht auf „Für eingehende E-Mails deaktiviert“ und bleibt so bis zur MX-Umstellung, sonst könnten Mails von anderen Netcup-Kunden im neuen statt im IONOS-Postfach landen.
+- Zertifikat vorab per DNS-Prüfung (TXT bei Wix) erstellen und im Web-Panel als PEM hochladen, dann gibt es beim Umschalten keine Lücke. Nach dem Umschalten auf das selbst verlängernde Let's-Encrypt-Zertifikat wechseln.
+- Mailserver: `mx9849.netcup.net` (IMAP 993, SMTP 465, beide SSL). Alte Mails kopieren: https://mailsync.netcup.net/
+- **Automatik:** Jeder Push auf `master`, jede Sheet-Änderung und der tägliche Lauf bauen die Seite und laden sie per SSH zu Netcup (`.github/workflows/deploy.yml`, `scripts/deploy-netcup.sh`). Von Hand: `npm run build:live`, dann `bash scripts/deploy-netcup.sh`.
+- Alte Wix-Seite und DNS-Stand liegen lokal unter `../sicherungen/hebammen-wix-alt/`. Die Mail-Hilfe für das Team liegt in `mail-umzug/`.
+
 ## Vorher
 
 1. **DNS bei Wix abschreiben.** Die Nameserver liegen bei Wix (`ns0/ns1.wixdns.net`), die E-Mail bei IONOS. Alle Einträge aus der Wix-DNS-Verwaltung notieren, auch DKIM und Autodiscover.
@@ -17,7 +29,7 @@
 
 ## Am Umzugstag
 
-1. `npm run build`, danach `npm run seo:check`.
+1. `npm run build:live`.
 2. Den **Inhalt** von `out/` in das Webverzeichnis der Domain laden. Im FTP-Programm versteckte Dateien einblenden: **`.htaccess` muss mit**, sonst fehlen alle Weiterleitungen.
 3. DNS bei Netcup umstellen (kein Cloudflare), dann im Netcup-Panel das Let's-Encrypt-Zertifikat für die Adresse mit und ohne `www` anlegen. Erst danach ist die Seite erreichbar, denn die `.htaccess` leitet immer auf `https` um.
 4. Prüfen:
@@ -42,4 +54,4 @@ Reihenfolge: erst Website, dann E-Mail, zuletzt die Domain selbst. So ist nie al
 
 - Sobald die E-Mail bei Netcup liegt: in `src/lib/site.ts` `emailBeiIonos` auf `false` setzen. Dann verschwindet IONOS aus der Datenschutzerklärung.
 - Sitemap in der Search Console einreichen: `https://www.hebammen-marienhospital-bonn.de/sitemap.xml`
-- Änderungen aus Google Sheet, Instagram und Bewertungen erscheinen erst nach einem neuen Build und Hochladen.
+- Änderungen aus Google Sheet, Instagram und Bewertungen lädt GitHub automatisch zu Netcup.

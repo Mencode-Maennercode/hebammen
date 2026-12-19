@@ -7,6 +7,7 @@
     "fetch-content": "node scripts/fetch-content.mjs",
     "prebuild": "node scripts/fetch-content.mjs && node scripts/translate-content.mjs && node scripts/fetch-instagram.mjs",
     "build": "next build",
+    "build:live": "node scripts/build-live.mjs",
     "start": "next start",
     "lint": "eslint",
     "fetch-instagram": "node scripts/fetch-instagram.mjs",

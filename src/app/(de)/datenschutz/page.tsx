@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { Abschnitt, Rechtsseite } from '@/components/Rechtsseite';
 import { CookieEinstellungen } from '@/components/Einwilligung';
-import { Gelb, Neu, Weg } from '@/components/Entwurf';
+import { ENTWURF, Gelb, Neu, Weg } from '@/components/Entwurf';
 import { EntwurfFenster } from '@/components/EntwurfFenster';
 import { BASE_PATH, kontakt, links } from '@/lib/site';
 
@@ -50,7 +50,7 @@ const ABSCHNITTE: { id: string; titel: string; inhalt: ReactNode }[] = [
           Diese Erklärung gilt für den Besuch dieser Website, für die Kontaktaufnahme mit uns, für Bewerbungen und für
           unser Profil bei Instagram. Sie gilt nicht für das Patientenportal der GFO Kliniken, das wir nur verlinken. Dort
           gilt die Datenschutzerklärung des Portals.{' '}
-          <Gelb hinweis="Frage: Informieren Sie Patientinnen bei der Behandlung selbst (Kreißsaal, Ambulanz, Vorsorge) gesondert über den Datenschutz, etwa über die Klinik oder einen Aufnahmebogen? Das läge außerhalb dieser Website, sollte aber irgendwo geregelt sein (Art. 13 DSGVO).">[Hinweis, wo Patientinnen die Datenschutzinformation zur Behandlung selbst erhalten]</Gelb>
+          <Gelb platzhalter hinweis="Frage: Informieren Sie Patientinnen bei der Behandlung selbst (Kreißsaal, Ambulanz, Vorsorge) gesondert über den Datenschutz, etwa über die Klinik oder einen Aufnahmebogen? Das läge außerhalb dieser Website, sollte aber irgendwo geregelt sein (Art. 13 DSGVO).">[Hinweis, wo Patientinnen die Datenschutzinformation zur Behandlung selbst erhalten]</Gelb>
         </p>
         </Neu>
       </>
@@ -82,7 +82,7 @@ const ABSCHNITTE: { id: string; titel: string; inhalt: ReactNode }[] = [
           Vertreten wird die Partnerschaft durch die Partnerinnen (Angaben im{' '}
           <a href={`${BASE_PATH}/impressum/`}>Impressum</a>).
         </Neu>
-        <Gelb hinweis="Frage: Muss eine Datenschutzbeauftragte benannt werden? (Auf der bisherigen Seite stand keine.) Mehr als 20 Personen und Gesundheitsdaten (§ 38 BDSG, Art. 37 DSGVO) sprechen dafür. Wenn ja: Wer (Interessenkonflikt Art. 38 Abs. 6 DSGVO bei einer Partnerin)? Wenn nein: Satz 'nicht benannt, weil …' ergänzen. Der Abschnitt hängt davon ab." block>
+        <Gelb platzhalter hinweis="Frage: Muss eine Datenschutzbeauftragte benannt werden? (Auf der bisherigen Seite stand keine.) Mehr als 20 Personen und Gesundheitsdaten (§ 38 BDSG, Art. 37 DSGVO) sprechen dafür. Wenn ja: Wer (Interessenkonflikt Art. 38 Abs. 6 DSGVO bei einer Partnerin)? Wenn nein: Satz 'nicht benannt, weil …' ergänzen. Der Abschnitt hängt davon ab." block>
           Datenschutzbeauftragte Person: [Name und Kontaktdaten oder Hinweis, dass keine benannt werden muss]
         </Gelb>
       </>
@@ -439,6 +439,7 @@ const ABSCHNITTE: { id: string; titel: string; inhalt: ReactNode }[] = [
 export default function DatenschutzSeite() {
   return (
     <Rechtsseite titel="Datenschutzerklärung" stand="Stand: Dezember 2026">
+      {ENTWURF && (<>
       <EntwurfFenster />
       <p className="rounded-xl bg-gray-100 p-3 text-sm text-gray-800">
         Entwurf im Vergleich zur bisher öffentlichen Seite (Wix). Maus über die Markierung für den Grund:{' '}
@@ -446,6 +447,7 @@ export default function DatenschutzSeite() {
         <span className="rounded bg-green-200 px-1">neu</span>{' '}
         <span className="rounded bg-red-100 px-1 text-gray-500 line-through">entfällt</span>
       </p>
+      </>)}
       <nav aria-label="Inhalt" className="border-b border-gray-100 pb-6">
         <ol className="list-decimal ps-6 text-gray-700 sm:columns-2 sm:gap-10">
           {ABSCHNITTE.map((a) => (

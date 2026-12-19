@@ -107,5 +107,10 @@ if (!robots.includes(`Sitemap: ${SITE}/sitemap.xml`) || /Disallow: \/\s/.test(ro
 if (KREISSSAAL.test(llms)) melde('llms.txt', 'Kreisssaal-Nummer enthalten');
 for (const f of ['.htaccess', '404.html']) if (!fs.existsSync(path.join(OUT, f))) melde(f, 'fehlt in out/');
 
+// Rechtsseiten: Entwurfs-Markierungen duerfen nie auf die echte Domain
+if (process.env.GITHUB_PAGES !== 'true') for (const f of ['impressum', 'datenschutz']) {
+  if (lies(`${f}/index.html`).includes('data-hinweis')) melde(`/${f}/`, 'Entwurfs-Markierungen sichtbar: mit "npm run build:live" bauen');
+}
+
 if (fehler.length) { console.error(`${fehler.length} SEO-Fehler:\n` + fehler.map((f) => `- ${f}`).join('\n')); process.exit(1); }
 console.log(`SEO in Ordnung: ${seiten.length} Seiten, ${locs.length} Adressen in der Sitemap.`);

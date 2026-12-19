@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Abschnitt, Rechtsseite } from '@/components/Rechtsseite';
-import { Gelb, Neu, Weg } from '@/components/Entwurf';
+import { ENTWURF, Gelb, Neu, Weg } from '@/components/Entwurf';
 import { EntwurfFenster } from '@/components/EntwurfFenster';
 import { kontakt, links } from '@/lib/site';
 
@@ -74,6 +74,7 @@ const PEXELS = [
 export default function ImpressumSeite() {
   return (
     <Rechtsseite titel="Impressum">
+      {ENTWURF && (<>
       <EntwurfFenster />
       <p className="rounded-xl bg-gray-100 p-3 text-sm text-gray-800">
         Entwurf, Maus über die Markierung für den Grund:{' '}
@@ -81,6 +82,7 @@ export default function ImpressumSeite() {
         <span className="rounded bg-green-200 px-1">ergänzt</span>{' '}
         <span className="rounded bg-red-100 px-1 line-through">gestrichen</span>
       </p>
+      </>)}
 
       <Abschnitt
         titel={
@@ -116,13 +118,10 @@ export default function ImpressumSeite() {
           </Neu>
         </p>
         <p>
-          {PARTNERINNEN.filter((n) => n !== 'Hehnke, Jill').join('; ')};{' '}
-          <Gelb hinweis="Schreibweise: Altes Impressum „Henke“, auf der Website „Hehnke“. Ich habe Hehnke übernommen, bitte bestätigen.">
-            Hehnke, Jill
-          </Gelb>
+          {PARTNERINNEN.join('; ')}
           {NUR_AUF_WEBSITE.map((n) => (
-            <Gelb key={n} hinweis="Steht im Team auf der Website, aber nicht in der alten Partnerliste. Partnerin (dann so lassen) oder angestellt (dann hier streichen)?">
-              {' '}{n};
+            <Gelb key={n} platzhalter hinweis="Steht im Team auf der Website, aber nicht in der alten Partnerliste. Partnerin (dann so lassen) oder angestellt (dann hier streichen)?">
+              ; {n}
             </Gelb>
           ))}
         </p>

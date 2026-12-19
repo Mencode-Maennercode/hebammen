@@ -115,3 +115,27 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./out
+
+      # ── 9. Echte Domain: eigener Build ohne basePath, per SSH zu Netcup ────
+      #       Ohne Entwurfs-Markierungen (NEXT_PUBLIC_LIVE). SEO und Uebersetzung warnen
+      #       nur, damit eine Textaenderung im Sheet nichts blockiert. Bricht der Build
+      #       oder die Pruefung im Upload-Skript ab, bleibt der letzte gute Stand online.
+      - name: Build fuer Netcup
+        env:
+          NEXT_PUBLIC_CONTENT_API_URL: ${{ secrets.CONTENT_API_URL }}
+          NEXT_PUBLIC_LIVE: '1'
+        run: |
+          rm -rf out .next public/content-hash.txt
+          npx next build
+          npm run i18n:check || echo "::warning::Uebersetzung unvollstaendig"
+          npm run seo:check || echo "::warning::SEO-Pruefung hat Hinweise"
+
+      - name: Upload zu Netcup
+        env:
+          NETCUP_SSH_KEY: ${{ secrets.NETCUP_SSH_KEY }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$NETCUP_SSH_KEY" > ~/.ssh/netcup_hebammen
+          chmod 600 ~/.ssh/netcup_hebammen
+          echo 'a9847.netcup.net ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGmLfLSS29n1iwDVVeTBX7PRgXsmiLyLGAZ+milcQ/bS' >> ~/.ssh/known_hosts
+          bash scripts/deploy-netcup.sh

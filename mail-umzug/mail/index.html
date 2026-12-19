@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>E-Mail einrichten | Hebammen am Marienhospital Bonn</title>
+<style>
+:root{--b:#33789e;--d:#074654;--t:#1a1a2e;--c:#fdf8f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--c);color:var(--t);font:20px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:24px 20px 64px}
+.logo{display:block;height:72px;margin:0 auto 20px}
+h1{font-size:1.7rem;line-height:1.2;color:var(--d);margin:0 0 12px;text-wrap:balance}
+h1:focus{outline:0}
+p{margin:0 0 16px}
+.stand{color:#4b5563;font-size:1rem;margin-bottom:8px}
+label{display:block;font-weight:600;margin-bottom:6px}
+.feld{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+input{flex:1 1 180px;min-width:0;font:inherit;padding:14px;border:2px solid #6b7280;border-radius:10px;background:#fff;color:inherit}
+.fehler{color:#a61b1b;font-weight:600;min-height:1.5em}
+.k{display:block;width:100%;font:inherit;font-weight:600;text-align:center;text-decoration:none;padding:16px;margin:0 0 14px;border-radius:12px;border:2px solid var(--b);background:#fff;color:var(--d);cursor:pointer}
+.k.h{background:var(--d);border-color:var(--d);color:#fff}
+.k small{display:block;font-weight:400;font-size:.95rem}
+.k:hover{border-color:var(--d)}
+:focus-visible{outline:4px solid #f0b429;outline-offset:2px}
+ol{padding-left:1.4em;margin:0 0 20px}li{margin-bottom:14px;padding-left:4px}
+.hin{background:#e6f0f5;border-radius:12px;padding:14px 16px}
+.z{background:none;border:0;color:var(--d);font:inherit;text-decoration:underline;padding:12px 0;cursor:pointer}
+dl{margin:0 0 20px}dt{font-weight:600}dd{margin:0 0 12px;overflow-wrap:anywhere;user-select:all}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<img class="logo" src="logo.png" alt="Hebammen am Marienhospital Bonn">
+<noscript><p>Bitte schalten Sie JavaScript ein oder nutzen Sie den <a href="https://webmail01.netcup.net">Webmailer</a>.</p></noscript>
+<div id="app" aria-live="polite"></div>
+</main>
+<script>
+'use strict';
+const DOMAIN='hebammen-marienhospital-bonn.de', SERVER='mx9849.netcup.net';
+const WEBMAIL='https://webmail01.netcup.net', PASSWORT='https://mx9849.webhosting.systems';
+const app=document.getElementById('app');
+let name='', weg=[];
+const mail=()=>name+'@'+DOMAIN;
+
+function geraet(){
+  const u=navigator.userAgent;
+  if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return 'iphone';
+  if(/Android/.test(u))return 'android';
+  if(/Macintosh/.test(u))return 'mac';
+  return /Windows/.test(u)?'windows':'browser';
+}
+const NAME={iphone:'iPhone oder iPad',android:'Android-Handy',mac:'Mac',windows:'Windows-Computer'};
+const zurueck='<button class="z" data-zurueck>Zurück</button>';
+const fertig='<button class="k h" data-zu="test">Geschafft, weiter</button>';
+const passwortHinweis='Wenn nach dem Passwort gefragt wird: Das ist Ihr <strong>neues</strong> E-Mail-Passwort.';
+
+const S={
+start:()=>`<p class="stand">Schritt 1 von 4</p><h1 tabindex="-1">Wie heißt Ihre E-Mail-Adresse?</h1>
+<form><label for="n">Nur der Teil vor dem @</label><div class="feld"><input id="n" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" value="${name}" aria-describedby="f"><span>@${DOMAIN}</span></div>
+<p class="fehler" id="f" role="alert"></p><button class="k h">Weiter</button></form>`,
+
+passwort:()=>`<p class="stand">Schritt 2 von 4</p><h1 tabindex="-1">Eigenes Passwort festlegen</h1>
+<p>Sie haben ein Start-Passwort bekommen. Ändern Sie es jetzt einmal.</p>
+<ol><li>Öffnen Sie die Passwort-Seite mit dem Knopf unten.</li><li>Melden Sie sich an mit <strong>${mail()}</strong> und dem Start-Passwort.</li><li>Geben Sie zweimal Ihr neues Passwort ein und speichern Sie.</li><li>Kommen Sie hierher zurück.</li></ol>
+<a class="k h" href="${PASSWORT}" target="_blank" rel="noopener">Passwort-Seite öffnen</a>
+<button class="k" data-zu="geraet">Mein Passwort ist geändert, weiter</button>${zurueck}`,
+
+geraet:()=>{const g=geraet();const b=k=>`<button class="k" data-zu="${k}">${NAME[k]}</button>`;
+return `<p class="stand">Schritt 3 von 4</p><h1 tabindex="-1">Wo möchten Sie Ihre Mails lesen?</h1>
+${NAME[g]?`<button class="k h" data-zu="${g}">Hier auf diesem Gerät<small>Erkannt: ${NAME[g]}</small></button>`:''}
+<button class="k" data-zu="browser">Nur im Internet-Browser<small>Nichts installieren. Gut für gemeinsam genutzte Computer.</small></button>
+<details><summary class="z">Gerät falsch erkannt?</summary>${Object.keys(NAME).filter(k=>k!==g).map(b).join('')}</details>
+<p>Für ein zweites Gerät öffnen Sie diese Seite einfach dort noch einmal.</p>${zurueck}`},
+
+iphone:()=>`<h1 tabindex="-1">iPhone oder iPad einrichten</h1>
+<p>Die Mail-App ist schon auf Ihrem Gerät. Sie laden nur die Einstellungen.</p>
+<a class="k h" href="profil.php?name=${encodeURIComponent(name)}">1. Einstellungen laden</a>
+<ol start="2"><li>Tippen Sie auf <strong>Zulassen</strong>.</li><li>Öffnen Sie die App <strong>Einstellungen</strong> (graues Zahnrad). Tippen Sie oben auf <strong>Profil geladen</strong>.</li><li>Tippen Sie auf <strong>Installieren</strong> und geben Sie den Code Ihres Geräts ein.</li><li>${passwortHinweis}</li><li>Damit Mails schneller ankommen: <strong>Einstellungen, Apps, Mail, Mail-Accounts, Datenabgleich</strong>. Wählen Sie dort <strong>Alle 15 Minuten</strong>.</li></ol>
+<p class="hin">Dort steht „Nicht signiert“. Das ist hier in Ordnung, das Profil kommt von Ihrer eigenen Hebammen-Seite.</p>
+<p class="hin">Passiert nach dem Antippen nichts? Öffnen Sie diese Seite in <strong>Safari</strong>, nicht direkt in WhatsApp.</p>
+<p>Beim Öffnen der Mail-App werden neue Mails sofort geholt.</p>${fertig}${zurueck}`,
+
+mac:()=>`<h1 tabindex="-1">Mac einrichten</h1><p>Das Programm Mail ist schon auf Ihrem Mac. Sie laden nur die Einstellungen.</p>
+<a class="k h" href="profil.php?name=${encodeURIComponent(name)}">1. Einstellungen laden</a>
+<ol start="2"><li>Öffnen Sie die geladene Datei <strong>Hebammen-Mail</strong> im Ordner Downloads mit einem Doppelklick.</li><li>Öffnen Sie die <strong>Systemeinstellungen</strong> und suchen Sie oben links nach <strong>Profile</strong> oder <strong>Geräteverwaltung</strong>.</li><li>Doppelklicken Sie auf <strong>Hebammen E-Mail</strong> und dann auf <strong>Installieren</strong>.</li><li>${passwortHinweis}</li></ol>
+<p class="hin">Dort steht „Nicht signiert“. Das ist hier in Ordnung, das Profil kommt von Ihrer eigenen Hebammen-Seite.</p>${fertig}${zurueck}`,
+
+android:()=>`<h1 tabindex="-1">Android-Handy einrichten</h1><p>Wir empfehlen die kostenlose App <strong>Thunderbird</strong>. Sie meldet neue Mails sofort.</p>
+<a class="k h" href="https://play.google.com/store/apps/details?id=net.thunderbird.android" target="_blank" rel="noopener">1. Thunderbird installieren</a>
+<ol start="2"><li>Öffnen Sie Thunderbird und tippen Sie auf <strong>Neues Konto</strong>.</li><li>Geben Sie <strong>${mail()}</strong> ein. Den Rest findet die App selbst.</li><li>${passwortHinweis}</li><li>Erlauben Sie Benachrichtigungen.</li><li>Sofort-Empfang einschalten: Menü öffnen, <strong>Ordner verwalten</strong>, <strong>Posteingang</strong>, <strong>Push aktivieren</strong>. Fragt das Handy nach „Wecker und Erinnerungen“, erlauben Sie es.</li></ol>${fertig}${zurueck}`,
+
+windows:()=>`<h1 tabindex="-1">Welches Mail-Programm nutzen Sie?</h1>
+<button class="k h" data-zu="thunderbird">Keins oder weiß ich nicht<small>Wir nehmen das kostenlose Thunderbird.</small></button>
+<button class="k" data-zu="thunderbird">Thunderbird</button>
+<button class="k" data-zu="outlook">Outlook</button>${zurueck}`,
+
+thunderbird:()=>`<h1 tabindex="-1">Thunderbird einrichten</h1><p>Haben Sie Thunderbird schon? Dann beginnen Sie bei Punkt 2.</p>
+<a class="k h" href="https://www.thunderbird.net/de/" target="_blank" rel="noopener">1. Thunderbird kostenlos laden</a>
+<ol start="2"><li>Öffnen Sie Thunderbird. War es schon eingerichtet: Menü (drei Striche), <strong>Neues Konto</strong>, <strong>E-Mail</strong>.</li><li>Geben Sie Ihren Namen und <strong>${mail()}</strong> ein.</li><li>${passwortHinweis}</li><li>Klicken Sie auf <strong>Weiter</strong> und <strong>Fertig</strong>. Den Server findet Thunderbird selbst.</li></ol>
+<p>Neue Mails erscheinen sofort, solange Thunderbird offen ist.</p>${fertig}${zurueck}`,
+
+outlook:()=>`<h1 tabindex="-1">Outlook einrichten</h1>
+<p class="hin">Das <strong>neue Outlook</strong> schickt Ihr Passwort und Ihre Mails über Server von Microsoft. Wir empfehlen deshalb Thunderbird.</p>
+<button class="k h" data-zu="thunderbird">Lieber Thunderbird nehmen</button>
+<p>Im klassischen Outlook: <strong>Datei, Konto hinzufügen</strong>, Adresse eingeben, <strong>Erweiterte Optionen, Konto manuell einrichten, IMAP</strong>.</p>
+<dl><dt>Eingehende Mail (IMAP)</dt><dd>${SERVER}</dd><dt>Port und Verschlüsselung</dt><dd>993, SSL/TLS</dd><dt>Ausgehende Mail (SMTP)</dt><dd>${SERVER}</dd><dt>Port und Verschlüsselung</dt><dd>465, SSL/TLS</dd><dt>Benutzername</dt><dd>${mail()}</dd></dl>${fertig}${zurueck}`,
+
+browser:()=>`<h1 tabindex="-1">Mails im Browser lesen</h1><ol><li>Öffnen Sie das Postfach mit dem Knopf unten.</li><li>Melden Sie sich an mit <strong>${mail()}</strong> und Ihrem neuen Passwort.</li><li>An einem gemeinsamen Computer: am Ende immer <strong>Abmelden</strong>.</li></ol>
+<a class="k h" href="${WEBMAIL}" target="_blank" rel="noopener">Postfach öffnen</a><button class="k" data-zu="test">Weiter</button>${zurueck}`,
+
+test:()=>`<p class="stand">Schritt 4 von 4</p><h1 tabindex="-1">Kurzer Test</h1><ol><li>Schreiben Sie eine Mail an sich selbst: <strong>${mail()}</strong></li><li>Kommt sie nach kurzer Zeit an? Dann ist alles fertig.</li></ol>
+<p>Ihre alten Mails kopieren wir zentral für Sie. Sie müssen nichts tun.</p>
+<button class="k h" data-zu="ende">Die Mail ist da</button><button class="k" data-zu="hilfe">Es klappt nicht</button>${zurueck}`,
+ende:()=>`<h1 tabindex="-1">Fertig. Ihre E-Mail läuft.</h1><p>Sie können diese Seite schließen.</p><button class="k" data-zu="geraet">Noch ein Gerät oder Programm einrichten</button>`,
+hilfe:()=>`<h1 tabindex="-1">Das hilft meistens</h1><ol><li>Passwort noch einmal langsam eingeben. Groß- und Kleinschreibung zählt.</li><li>Adresse prüfen: <strong>${mail()}</strong></li><li>Im Browser anmelden. Klappt es dort, stimmt das Passwort.</li></ol>
+<button class="k h" data-zu="browser">Im Browser probieren</button><button class="k" data-zu="geraet">Einrichtung neu beginnen</button><p>Geht es dann noch nicht, bitten Sie im Team um ein neues Start-Passwort.</p>${zurueck}`
+};
+function zeige(s,merken=true){if(merken)weg.push(s);app.innerHTML=S[s]();scrollTo(0,0);if(weg.length>1)app.querySelector('h1').focus()}
+app.addEventListener('click',e=>{const k=e.target.closest('[data-zu],[data-zurueck]');if(!k)return;
+ if(k.dataset.zu)zeige(k.dataset.zu);else{weg.pop();zeige(weg[weg.length-1],false)}});
+app.addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('n').value.trim().toLowerCase().replace('@'+DOMAIN,'');
+ if(!/^[a-z0-9](?:[a-z0-9._-]{0,62}[a-z0-9])?$/.test(v)){document.getElementById('f').textContent='Bitte prüfen Sie die Adresse, zum Beispiel: info';return}
+ name=v;zeige('passwort')});
+zeige('start');
+</script>
+</body>
+</html>

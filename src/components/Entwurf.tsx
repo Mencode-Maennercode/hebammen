@@ -5,11 +5,17 @@ import type { ReactNode } from 'react';
  * Weg-Teile loeschen): Gelb = Frage offen, Neu (gruen) = ergaenzt,
  * Weg (rot, durchgestrichen) = gestrichen. Der Grund erscheint beim Darueberfahren
  * oder Antippen in einem Fenster neben dem Mauszeiger (siehe EntwurfFenster).
+ *
+ * NEXT_PUBLIC_LIVE=1 (Build fuer Netcup): keine Markierungen. Neu und Gelb bleiben als
+ * normaler Text, Weg und offene Platzhalter (platzhalter) fallen ganz weg.
  */
-type Mark = { hinweis: string; children: ReactNode; block?: boolean };
+export const ENTWURF = process.env.NEXT_PUBLIC_LIVE !== '1';
 
-function markiere(klasse: string, art: string, { hinweis, children, block }: Mark) {
+type Mark = { hinweis: string; children: ReactNode; block?: boolean; platzhalter?: boolean };
+
+function markiere(klasse: string, art: string, { hinweis, children, block, platzhalter }: Mark) {
   const Tag = block ? 'div' : 'span';
+  if (!ENTWURF) return art === 'Entfällt' || platzhalter ? null : block ? <div>{children}</div> : <>{children}</>;
   return (
     <Tag data-hinweis={hinweis} data-art={art} tabIndex={0} className={`cursor-help rounded px-1 outline-none ${klasse}`}>
       {children}

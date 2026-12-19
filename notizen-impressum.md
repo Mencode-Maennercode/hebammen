@@ -6,7 +6,7 @@ Verglichen: eingefügter Text (A) · Live-Seite Wix (B) · Repo `src/app/(de)/im
 
 1. **Firmenname uneinheitlich.** A/C: "Hebammen am Marienhospital Sanne, Wald und Partnerinnen". B nennt zusätzlich "Bonn" ("…Marienhospital Bonn – Sanne, Wald und Partnerinnen"). Muss exakt dem Partnerschaftsregister entsprechen. Außerdem: Der Namenszusatz muss "Partnerschaft" oder "und Partner" lauten (§ 2 PartGG) – ist "Partnerinnen" so eingetragen? → Registerauszug.
 2. **Unvollständig gegenüber Live und Repo.** In A fehlen: Berufsbezeichnung + berufsrechtliche Regelungen, Aufsichtsbehörde, Berufshaftpflicht, redaktionell Verantwortliche (§ 18 Abs. 2 MStV), Verbraucherstreitbeilegung. Ohne sie ist das Impressum für eine Hebammenpraxis unvollständig. Auch die neuen Abschnitte aus C (Google-Bewertungen, Urheberrecht/Bildnachweise) fehlen.
-3. **Namensschreibweise "Hehnke, Jill" (A, C) vs. "Henke, Jill" (B).** Eine ist falsch → Rebekka fragen, Personalausweis/Register.
+3. **Namensschreibweise "Hehnke, Jill": geklärt (19.12.2026).** Die alte Seite schrieb "Henke", richtig ist "Hehnke".
 4. **Partnerliste aktuell?** 21 Namen. Ausgeschiedene/neue Partnerinnen? Alle wirklich Partnerinnen (nicht angestellt)? Reihenfolge/Schreibweisen prüfen.
 5. **Telefon.** 505 2205 ist die Kreißsaal-Durchwahl (B beschriftet sie so). Soll die im Impressum stehen, oder gibt es eine Büro-/Verwaltungsnummer? (Im Impressum ist sie erlaubt, nur nirgends sonst verbreiten.) Es muss eine Nummer sein, unter der man wirklich jemanden erreicht.
 6. **Geltungsbereich.** A/C nennen Instagram **und YouTube**, B nur Instagram. Gibt es den YouTube-Kanal wirklich, und wer betreut ihn? Redaktionell Verantwortliche müssen dann auch YouTube abdecken.
@@ -23,7 +23,7 @@ Verglichen: eingefügter Text (A) · Live-Seite Wix (B) · Repo `src/app/(de)/im
 - Zeile "Rechtsform: Partnerschaftsgesellschaft" neu.
 - Telefon: "+49 (0) 2285052205" → "+49 228 505 2205" (anklickbar).
 - Geltungsbereich: www-Adresse, **YouTube neu**.
-- "Hehnke" statt "Henke" (klären).
+- "Hehnke" statt "Henke" (bestätigt).
 - Berufsrechtliche Regelungen: alte `br_text_anzeigen?v_id=…`-Links ersetzt durch aktuelle recht.nrw.de-Links (geprüft 18.12.2026); HebGO NRW und Reihenfolge angepasst.
 - Aufsichtsbehörde: Wortlaut "Bundesstadt Bonn, Gesundheitsamt".
 - Versicherer: "Räumlicher Geltungsbereich" statt "Geltungsraum der Versicherung".
@@ -34,4 +34,4 @@ Verglichen: eingefügter Text (A) · Live-Seite Wix (B) · Repo `src/app/(de)/im
 
 ## Fragen an Rebekka (für die Mail)
 
-Siehe Punkte 1, 3, 4, 5, 6, 7, 8, 9, 10 oben. Dazu: Wer hat welche Fotos gemacht (Bildnachweise)?
+Siehe Punkte 1, 4, 5, 6, 7, 8, 9, 10 oben. Dazu: Wer hat welche Fotos gemacht (Bildnachweise)?
