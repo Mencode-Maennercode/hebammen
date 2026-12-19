@@ -1,0 +1,30 @@
+name: Zertifikat pruefen
+
+# Netcup verlaengert das Let's-Encrypt-Zertifikat selbst, etwa 30 Tage vor Ablauf.
+# Klappt das einmal nicht, schlaegt dieser Lauf fehl und GitHub schickt eine E-Mail,
+# mindestens 20 Tage bevor Besucher etwas merken.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 6 * * *'
+
+permissions: {}
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Gueltigkeit und Namen pruefen
+        run: |
+          fehler=0
+          for host in www.hebammen-marienhospital-bonn.de hebammen-marienhospital-bonn.de; do
+            if ! curl -sS -o /dev/null --retry 4 --retry-delay 20 --retry-all-errors --max-time 30 "https://$host/"; then
+              echo "::error::https://$host ist nicht sicher erreichbar"; fehler=1; continue
+            fi
+            pem=$(echo | timeout 30 openssl s_client -connect "$host:443" -servername "$host" 2>/dev/null | openssl x509)
+            echo "$host: $(echo "$pem" | openssl x509 -noout -enddate -issuer | tr '\n' ' ')"
+            if ! echo "$pem" | openssl x509 -noout -checkend $((20*86400)) >/dev/null; then
+              echo "::error::Zertifikat von $host laeuft in weniger als 20 Tagen ab. Im Netcup-Panel unter SSL/TLS-Zertifikate erneuern."; fehler=1
+            fi
+          done
+          exit $fehler
