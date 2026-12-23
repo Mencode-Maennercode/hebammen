@@ -2,8 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { Abschnitt, Rechtsseite } from '@/components/Rechtsseite';
 import { CookieEinstellungen } from '@/components/Einwilligung';
-import { ENTWURF, Gelb, Neu, Weg } from '@/components/Entwurf';
-import { EntwurfFenster } from '@/components/EntwurfFenster';
+import { EntwurfKopf, Gelb, Neu, Weg } from '@/components/Entwurf';
 import { BASE_PATH, kontakt, links } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -439,15 +438,14 @@ const ABSCHNITTE: { id: string; titel: string; inhalt: ReactNode }[] = [
 export default function DatenschutzSeite() {
   return (
     <Rechtsseite titel="Datenschutzerklärung" stand="Stand: Dezember 2026">
-      {ENTWURF && (<>
-      <EntwurfFenster />
+      <EntwurfKopf>
       <p className="rounded-xl bg-gray-100 p-3 text-sm text-gray-800">
         Entwurf im Vergleich zur bisher öffentlichen Seite (Wix). Maus über die Markierung für den Grund:{' '}
         <span className="rounded bg-yellow-200 px-1">Frage offen</span>{' '}
         <span className="rounded bg-green-200 px-1">neu</span>{' '}
         <span className="rounded bg-red-100 px-1 text-gray-500 line-through">entfällt</span>
       </p>
-      </>)}
+      </EntwurfKopf>
       <nav aria-label="Inhalt" className="border-b border-gray-100 pb-6">
         <ol className="list-decimal ps-6 text-gray-700 sm:columns-2 sm:gap-10">
           {ABSCHNITTE.map((a) => (

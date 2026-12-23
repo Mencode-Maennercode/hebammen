@@ -135,7 +135,7 @@ jobs:
           for f in index.html .htaccess impressum/index.html datenschutz/index.html _next; do
             [ -e "out/$f" ] || { echo "::error::out/$f fehlt"; exit 1; }
           done
-          if grep -q 'data-hinweis' out/impressum/index.html out/datenschutz/index.html; then
+          if grep -qP 'data-hinweis="[^"]*" data-art="[^"]*"(?! data-live)' out/impressum/index.html out/datenschutz/index.html; then
             echo "::error::Entwurfs-Markierungen im Build"; exit 1
           fi
 

@@ -13,7 +13,7 @@ DOMAIN="hebammen-marienhospital-bonn.de"
 for f in index.html .htaccess impressum/index.html datenschutz/index.html _next; do
   [ -e "out/$f" ] || { echo "Abbruch: out/$f fehlt"; exit 1; }
 done
-if grep -q 'data-hinweis' out/impressum/index.html out/datenschutz/index.html; then
+if grep -qP 'data-hinweis="[^"]*" data-art="[^"]*"(?! data-live)' out/impressum/index.html out/datenschutz/index.html; then
   echo "Abbruch: Entwurfs-Markierungen im Build. Bitte npm run build:live nutzen."; exit 1
 fi
 if grep -q '"/hebammen/_next' out/index.html; then

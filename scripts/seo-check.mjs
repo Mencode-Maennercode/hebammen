@@ -109,7 +109,9 @@ for (const f of ['.htaccess', '404.html']) if (!fs.existsSync(path.join(OUT, f))
 
 // Rechtsseiten: Entwurfs-Markierungen duerfen nie auf die echte Domain
 if (process.env.GITHUB_PAGES !== 'true') for (const f of ['impressum', 'datenschutz']) {
-  if (lies(`${f}/index.html`).includes('data-hinweis')) melde(`/${f}/`, 'Entwurfs-Markierungen sichtbar: mit "npm run build:live" bauen');
+  const html = lies(`${f}/index.html`);
+  if (/data-hinweis="[^"]*" data-art="[^"]*"(?! data-live)/.test(html) || !html.includes('<div data-live="weg">'))
+    melde(`/${f}/`, 'Entwurfs-Markierungen sichtbar: mit "npm run build:live" bauen');
 }
 
 if (fehler.length) { console.error(`${fehler.length} SEO-Fehler:\n` + fehler.map((f) => `- ${f}`).join('\n')); process.exit(1); }
