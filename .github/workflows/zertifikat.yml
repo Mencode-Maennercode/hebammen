@@ -17,7 +17,7 @@ jobs:
       - name: Gueltigkeit und Namen pruefen
         run: |
           fehler=0
-          for host in www.hebammen-marienhospital-bonn.de hebammen-marienhospital-bonn.de; do
+          for host in www.hebammen-marienhospital-bonn.de hebammen-marienhospital-bonn.de dienstplan.hebammen-marienhospital-bonn.de; do
             if ! curl -sS -o /dev/null --retry 4 --retry-delay 20 --retry-all-errors --max-time 30 "https://$host/"; then
               echo "::error::https://$host ist nicht sicher erreichbar"; fehler=1; continue
             fi
