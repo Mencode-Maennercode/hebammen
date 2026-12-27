@@ -322,36 +322,36 @@
       "name": "Ma Pa",
       "rating": 5,
       "text": "Vielen lieben Dank für die wunderbare Betreuung während der Geburt! Alle Hebammen die wir kennenlernen durften waren spitze. Professionell und einfühlsam, jederzeit anwesend und auch die dazugehörigen Ärzte waren sehr sehr gut! Wir haben uns zu jeder Zeit in guten Händen gefühlt und unsere Wünsche wurden stets respektiert. Danke! 🌸🙏🏻",
-      "date": "vor einem Monat",
+      "date": "vor 2 Monaten",
       "publishTime": "2026-10-27T15:38:42.074106493Z",
       "i18n": {
         "en": {
           "text": "Thank you so much for the wonderful care during the birth! All the midwives we met were fantastic. Professional and empathetic, always there for us, and the doctors were also excellent! We felt we were in good hands at all times, and our wishes were always respected. Thank you! 🌸🙏🏻",
-          "date": "a month ago"
+          "date": "2 months ago"
         },
         "tr": {
           "text": "Doğum sırasında gösterdiğiniz muhteşem ilgi ve alaka için çok teşekkür ederim! Tanıştığımız tüm ebeler harikaydı. Profesyonel ve empatiklerdi, her zaman yanımızdaydılar ve doktorlar da mükemmeldi! Her zaman güvende olduğumuzu hissettik ve isteklerimize her zaman saygı duyuldu. Teşekkürler! 🌸🙏🏻",
-          "date": "bir ay önce"
+          "date": "2 ay önce"
         },
         "ar": {
           "text": "شكرًا جزيلًا على الرعاية الرائعة التي تلقيناها أثناء الولادة! جميع القابلات اللاتي قابلناهن كنّ رائعات. محترفات ومتعاطفات، ومتواجدات دائمًا لمساعدتنا، والأطباء كانوا ممتازين أيضًا! شعرنا أننا في أيدٍ أمينة طوال الوقت، وأن رغباتنا كانت دائمًا محل احترام. شكرًا لكم! 🌸🙏🏻",
-          "date": "قبل شهر"
+          "date": "قبل شهرين"
         },
         "ru": {
           "text": "Огромное спасибо за чудесный уход во время родов! Все акушерки, с которыми мы общались, были просто замечательными. Профессиональные и чуткие, всегда были рядом, и врачи тоже были великолепны! Мы чувствовали себя в надежных руках на протяжении всего процесса, и наши пожелания всегда учитывались. Спасибо! 🌸🙏🏻",
-          "date": "месяц назад"
+          "date": "2 месяца назад"
         },
         "pl": {
           "text": "Bardzo dziękujemy za wspaniałą opiekę podczas porodu! Wszystkie położne, które spotkaliśmy, były fantastyczne. Profesjonalne i empatyczne, zawsze gotowe nam pomóc, a lekarze również byli wspaniali! Czuliśmy, że jesteśmy w dobrych rękach przez cały czas, a nasze życzenia były zawsze szanowane. Dziękujemy! 🌸🙏🏻",
-          "date": "miesiąc temu"
+          "date": "2 miesiące temu"
         },
         "fr": {
           "text": "Un immense merci pour les merveilleux soins prodigués lors de l'accouchement ! Toutes les sages-femmes que nous avons rencontrées étaient formidables : professionnelles et empathiques, toujours présentes pour nous. Les médecins étaient également excellents ! Nous nous sommes sentis en confiance à chaque instant et nos souhaits ont toujours été respectés. Merci ! 🌸🙏🏻",
-          "date": "il y a un mois"
+          "date": "il y a 2 mois"
         },
         "es": {
           "text": "¡Muchísimas gracias por la maravillosa atención durante el parto! Todas las matronas que conocimos fueron fantásticas. Profesionales y empáticas, siempre disponibles para nosotras, ¡y los médicos también fueron excelentes! Nos sentimos en buenas manos en todo momento y nuestros deseos siempre fueron respetados. ¡Gracias! 🌸🙏🏻",
-          "date": "Hace 1 mes"
+          "date": "Hace 2 meses"
         }
       }
     },
@@ -389,6 +389,43 @@
         "es": {
           "text": "La experiencia más maravillosa que he tenido fue dar a luz a mi hijo allí.\n\nMe recibieron con muchísima calidez.\n\nTodos mis miedos y dolores fueron comprendidos y respetados.\n\nCasi nunca estuve sola; ¡nadie parecía molesto ni visiblemente estresado!\n\nMe proporcionaron agua (algo que no ocurrió en mi primer parto, pero fue en otro hospital). También me examinaron con regularidad, y en cuanto empezaba una contracción, me dejaban sola de inmediato y interrumpían los exámenes.\n\nSin importar lo que estuvieran haciendo o revisando, me lo explicaban y demostraban todo paso a paso.\n\nEstoy muy contenta de haber podido dar a luz allí y de haber tenido unas matronas tan maravillosas.\n\nUna experiencia preciosa.\n\nSois todos maravillosos, gracias.",
           "date": "Hace 3 meses"
+        }
+      }
+    },
+    {
+      "name": "Sebastian Wald",
+      "rating": 5,
+      "text": "Unsere beiden Kinder wurden dort geboren. Wir sind durchweg sehr zufrieden mit der Betreuung durch die Hebammen. Insgesamt super und unkompliziert.",
+      "date": "in der letzten Woche",
+      "publishTime": "2026-12-24T09:53:32.045309793Z",
+      "i18n": {
+        "en": {
+          "text": "Both our children were born there. We are consistently very satisfied with the care provided by the midwives. Overall, it was excellent and uncomplicated.",
+          "date": "in the last week"
+        },
+        "tr": {
+          "text": "İki çocuğumuz da orada doğdu. Ebelerin sağladığı bakımdan sürekli olarak çok memnunuz. Genel olarak, her şey mükemmel ve sorunsuzdu.",
+          "date": "geçen hafta içinde"
+        },
+        "ar": {
+          "text": "وُلد طفلانا هناك. ونحن راضون تماماً عن الرعاية التي تقدمها القابلات. وبشكل عام، كانت تجربة ممتازة وسلسة.",
+          "date": "خلال الأسبوع الماضي"
+        },
+        "ru": {
+          "text": "Оба наших ребенка родились там. Мы неизменно очень довольны уходом, который оказывали акушерки. В целом, все было отлично и без осложнений.",
+          "date": "меньше недели назад"
+        },
+        "pl": {
+          "text": "Oboje naszych dzieci urodziło się właśnie tam. Jesteśmy niezmiennie bardzo zadowoleni z opieki położnych. Ogólnie rzecz biorąc, wszystko przebiegło znakomicie i bez komplikacji.",
+          "date": "w ostatnim tygodniu"
+        },
+        "fr": {
+          "text": "Nos deux enfants sont nés là-bas. Nous sommes toujours très satisfaits des soins prodigués par les sages-femmes. Dans l'ensemble, tout s'est très bien passé et sans complications.",
+          "date": "il y a moins d'une semaine"
+        },
+        "es": {
+          "text": "Nuestros dos hijos nacieron allí. Siempre hemos estado muy satisfechos con la atención brindada por las matronas. En general, fue una experiencia excelente y sin complicaciones.",
+          "date": "en la última semana"
         }
       }
     },
@@ -465,46 +502,9 @@
           "date": "Hace 10 meses"
         }
       }
-    },
-    {
-      "name": "Marie Luisa Möller",
-      "rating": 5,
-      "text": "Am 07.12. habe ich meine Tochter im Marienhospital zur Welt gebracht. Obwohl für die Hebammen Geburten zum täglichen Alltag gehören und unzählige Babys hier geboren werden, wird jede einzelne Mama so liebevoll, respektvoll und wertschätzend behandelt, als wäre sie die Einzige.\n\nAufgrund kleiner Komplikationen standen am Ende zwei Hebammen und zwei Ärzte mit mir im Kreißsaal. Dennoch habe ich mich zu jeder Zeit vollkommen sicher und geborgen gefühlt, ganz ohne Angst. Das Zusammenspiel zwischen Hebammen und Ärzten ist nicht nur hochprofessionell, sondern gleichzeitig von einer ruhigen, liebevollen Art geprägt, die unglaublich viel Vertrauen schenkt.\n\nDie gesamte Atmosphäre im Kreißsaal ist sehr familiär, sodass man sich einfach nur wohlfühlen kann. Ein besonderer Dank gilt der Hebamme R. sowie der Hebammenstudentin M., die mir eine wunderschöne und unvergessliche Geburt ermöglicht haben.",
-      "date": "vor einem Jahr",
-      "publishTime": "2025-12-18T07:14:57.282845873Z",
-      "i18n": {
-        "en": {
-          "text": "On December 7th, I gave birth to my daughter at Marienhospital. Although births are part of the midwives' daily routine and countless babies are born here, each mother is treated with such love, respect, and appreciation, as if she were the only one.\n\nDue to minor complications, two midwives and two doctors ended up with me in the delivery room. Nevertheless, I felt completely safe and secure at all times, without any fear. The collaboration between midwives and doctors is not only highly professional but also characterized by a calm and loving approach that inspires an incredible amount of trust.\n\nThe entire atmosphere in the delivery room is very welcoming and homey, making it easy to feel completely at ease. A special thank you goes to midwife R. and midwifery student M., who made my birth a wonderful and unforgettable experience.",
-          "date": "a year ago"
-        },
-        "tr": {
-          "text": "7 Aralık'ta Marien Hastanesi'nde kızımı dünyaya getirdim. Doğumlar ebelerin günlük rutinlerinin bir parçası olsa ve burada sayısız bebek dünyaya gelse de, her anneye sanki tek anneymiş gibi sevgi, saygı ve takdirle yaklaşılıyor.\n\nKüçük komplikasyonlar nedeniyle doğum odasında iki ebe ve iki doktor benimle birlikteydi. Buna rağmen, her zaman tamamen güvende ve rahat hissettim, hiçbir korku duymadım. Ebeler ve doktorlar arasındaki iş birliği sadece son derece profesyonel değil, aynı zamanda inanılmaz bir güven duygusu uyandıran sakin ve sevgi dolu bir yaklaşımla da karakterize ediliyor.\n\nDoğum odasındaki tüm atmosfer çok sıcak ve ev gibi, bu da kendinizi tamamen rahat hissetmenizi kolaylaştırıyor. Doğumumu harika ve unutulmaz bir deneyim haline getiren ebe R. ve ebelik öğrencisi M.'ye özel teşekkürlerimi sunuyorum.",
-          "date": "bir yıl önce"
-        },
-        "ar": {
-          "text": "في السابع من ديسمبر، أنجبت ابنتي في مستشفى ماريين. على الرغم من أن الولادات جزء من الروتين اليومي للقابلات، وأن عددًا لا يُحصى من الأطفال يولدون هنا، إلا أن كل أم تُعامل بكل حب واحترام وتقدير، وكأنها الأم الوحيدة.\n\nبسبب بعض المضاعفات البسيطة، رافقني في غرفة الولادة قابلتان وطبيبان. ومع ذلك، شعرت بالأمان والاطمئنان التام طوال الوقت، دون أي خوف. إن التعاون بين القابلات والأطباء ليس فقط على مستوى عالٍ من المهنية، بل يتميز أيضًا بالهدوء والحنان اللذين يُوحيان بثقة كبيرة.\n\nجو غرفة الولادة دافئ ومريح للغاية، مما يُسهّل الشعور بالراحة التامة. أتوجه بالشكر الجزيل للقابلة ر. وطالبة التوليد م.، اللتين جعلتا ولادتي تجربة رائعة لا تُنسى.",
-          "date": "قبل سنة"
-        },
-        "ru": {
-          "text": "7 декабря я родила дочь в Мариенхоспитале. Хотя роды являются частью повседневной работы акушерок, и здесь рождается бесчисленное количество детей, к каждой матери относятся с такой любовью, уважением и благодарностью, как будто она единственная.\n\nИз-за незначительных осложнений в родильном зале со мной находились две акушерки и два врача. Тем не менее, я все время чувствовала себя в полной безопасности и без всякого страха. Сотрудничество между акушерками и врачами не только высокопрофессионально, но и отличается спокойным и любящим подходом, который внушает невероятное доверие.\n\nВся атмосфера в родильном зале очень уютная и домашняя, благодаря чему легко чувствовать себя совершенно комфортно. Особая благодарность акушерке Р. и студентке-акушерке М., которые сделали мои роды чудесным и незабываемым событием.",
-          "date": "год назад"
-        },
-        "pl": {
-          "text": "7 grudnia urodziłam córkę w Marienhospital. Chociaż porody są częścią codziennej rutyny położnych i rodzi się tu niezliczona liczba dzieci, każda matka jest traktowana z miłością, szacunkiem i uznaniem, jakby była jedynaczką.\n\nZ powodu drobnych komplikacji, na sali porodowej towarzyszyły mi dwie położne i dwóch lekarzy. Mimo to czułam się całkowicie bezpiecznie i bez obaw. Współpraca między położnymi a lekarzami jest nie tylko wysoce profesjonalna, ale także charakteryzuje się spokojem i miłością, co wzbudza ogromne zaufanie.\n\nW sali porodowej panuje bardzo przyjazna i domowa atmosfera, dzięki czemu łatwo poczuć się całkowicie swobodnie. Szczególne podziękowania należą się położnej R. i studentce położnictwa M., które sprawiły, że mój poród był wspaniałym i niezapomnianym przeżyciem.",
-          "date": "rok temu"
-        },
-        "fr": {
-          "text": "Le 7 décembre, j'ai donné naissance à ma fille à l'hôpital Marienhospital. Bien que les accouchements fassent partie du quotidien des sages-femmes et que d'innombrables bébés y naissent, chaque mère est traitée avec tant d'amour, de respect et de considération, comme si elle était unique.\n\nEn raison de complications mineures, deux sages-femmes et deux médecins se sont retrouvés à mes côtés en salle d'accouchement. Malgré cela, je me suis sentie en parfaite sécurité et sereine à chaque instant. La collaboration entre les sages-femmes et les médecins est non seulement d'un grand professionnalisme, mais elle se caractérise également par une approche calme et bienveillante qui inspire une confiance immense.\n\nL'atmosphère de la salle d'accouchement est très chaleureuse et conviviale, ce qui permet de se sentir immédiatement à l'aise. Un merci tout particulier à la sage-femme R. et à l'étudiante sage-femme M., qui ont fait de mon accouchement une expérience merveilleuse et inoubliable.",
-          "date": "il y a un an"
-        },
-        "es": {
-          "text": "El 7 de diciembre di a luz a mi hija en el Marienhospital. Aunque los partos forman parte de la rutina diaria de las matronas y nacen innumerables bebés aquí, cada madre es tratada con tanto amor, respeto y aprecio, como si fuera la única.\n\nDebido a unas pequeñas complicaciones, dos matronas y dos médicos me acompañaron en la sala de partos. Sin embargo, me sentí completamente segura en todo momento, sin ningún temor. La colaboración entre matronas y médicos no solo es altamente profesional, sino que también se caracteriza por un trato tranquilo y cariñoso que inspira una increíble confianza.\n\nEl ambiente en la sala de partos es muy acogedor y hogareño, lo que facilita una completa tranquilidad. Un agradecimiento especial a la matrona R. y a la estudiante de obstetricia M., quienes hicieron de mi parto una experiencia maravillosa e inolvidable.",
-          "date": "Hace un año"
-        }
-      }
     }
   ],
   "overallRating": 5,
   "totalReviews": 18,
-  "generatedAt": "2026-12-26T09:32:09.941Z"
+  "generatedAt": "2026-12-27T09:55:56.284Z"
 }
