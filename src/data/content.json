@@ -393,6 +393,43 @@
       }
     },
     {
+      "name": "Eda Ue",
+      "rating": 5,
+      "text": "Ich habe mich bei den Hebammen im Marienhospital Bonn sehr wohlgefühlt und durfte dort eine VBAC erleben – ein unbeschreibliches Gefühl. Zu jeder Zeit habe ich mich sicher, ernst genommen und verstanden gefühlt. Vielen Dank für diese wunderbare Begleitung!",
+      "date": "in der letzten Woche",
+      "publishTime": "2026-12-25T00:16:29.247549121Z",
+      "i18n": {
+        "en": {
+          "text": "I felt very comfortable with the midwives at Marienhospital Bonn and was able to experience a VBAC there – an indescribable feeling. At all times, I felt safe, taken seriously, and understood. Thank you so much for this wonderful support!",
+          "date": "in the last week"
+        },
+        "tr": {
+          "text": "Marienhospital Bonn'daki ebelerle kendimi çok rahat hissettim ve orada normal doğum sonrası vajinal doğumu (VBAC) deneyimleme fırsatı buldum – tarif edilemez bir duygu. Her zaman kendimi güvende, ciddiye alındığımı ve anlaşıldığımı hissettim. Bu harika destek için çok teşekkür ederim!",
+          "date": "geçen hafta içinde"
+        },
+        "ar": {
+          "text": "شعرتُ براحةٍ كبيرة مع القابلات في مستشفى ماريين في بون، وتمكنتُ من تجربة الولادة الطبيعية بعد القيصرية هناك - شعورٌ لا يُوصف. طوال الوقت، شعرتُ بالأمان، وأنني أُؤخذ على محمل الجد، وأنني مفهومة. شكرًا جزيلًا لكم على هذا الدعم الرائع!",
+          "date": "خلال الأسبوع الماضي"
+        },
+        "ru": {
+          "text": "Я чувствовала себя очень комфортно с акушерками в Мариенхоспитале Бонна и смогла там родить естественным путем после кесарева сечения – это неописуемое чувство. На протяжении всего процесса я чувствовала себя в безопасности, ко мне относились серьезно и меня понимали. Огромное спасибо за эту замечательную поддержку!",
+          "date": "меньше недели назад"
+        },
+        "pl": {
+          "text": "Czułam się bardzo komfortowo z położnymi w Marienhospital Bonn i mogłam tam doświadczyć porodu naturalnego po cięciu cesarskim – to było nie do opisania. Przez cały czas czułam się bezpiecznie, traktowana poważnie i rozumiana. Bardzo dziękuję za to wspaniałe wsparcie!",
+          "date": "w ostatnim tygodniu"
+        },
+        "fr": {
+          "text": "Je me suis sentie très à l'aise avec les sages-femmes de l'hôpital Marienhospital de Bonn et j'ai pu y vivre un accouchement par voie basse après césarienne – une expérience indescriptible. À chaque instant, je me suis sentie en sécurité, prise au sérieux et comprise. Un immense merci pour ce soutien exceptionnel !",
+          "date": "il y a moins d'une semaine"
+        },
+        "es": {
+          "text": "Me sentí muy a gusto con las matronas del Marienhospital Bonn y pude tener un parto vaginal después de una cesárea allí; una sensación indescriptible. En todo momento me sentí segura, tomada en serio y comprendida. ¡Muchísimas gracias por este maravilloso apoyo!",
+          "date": "en la última semana"
+        }
+      }
+    },
+    {
       "name": "Sebastian Wald",
       "rating": 5,
       "text": "Unsere beiden Kinder wurden dort geboren. Wir sind durchweg sehr zufrieden mit der Betreuung durch die Hebammen. Insgesamt super und unkompliziert.",
@@ -465,46 +502,9 @@
           "date": "Hace 5 meses"
         }
       }
-    },
-    {
-      "name": "hallodana",
-      "rating": 5,
-      "text": "Ich möchte mich von Herzen für die großartige Betreuung während meiner Geburt im Marienhospital Bonn bedanken.\nIn der Nacht wurde ich von Dr. Wille und Hebamme Susi begleitet, am Morgen übernahmen Dr. Becher, Dr. Abutbina und Hebamme Jill – und ich habe mich zu jeder Zeit in den besten Händen gefühlt.\n\nMeine Geburtserfahrung habe ich als kraftvoll, selbstbestimmt und sehr respektvoll erlebt. Meine Wünsche und Vorstellungen standen stets im Mittelpunkt, ich wurde ernst genommen und einbezogen. Besonders positiv hervorheben möchte ich, dass ich nie in unpassenden Momenten allein gelassen wurde und dass sich immer Zeit genommen wurde – auch, um meinen Geburtsplan in Ruhe zu besprechen.\n\nEin ganz besonderer Dank gilt Hebamme Jill. Sie hat den natürlichen Geburtsprozess mit großer Ruhe, Kompetenz und Vertrauen unterstützt, ohne vorschnell zu intervenieren. Bei ihr habe ich mich jederzeit gesehen, sicher und sehr wohl gefühlt. Mit ihren liebevollen, bestärkenden Worten hat sie mich durch die Geburt getragen und mir viel Kraft gegeben – ein echtes girl’s girl im allerbesten Sinne.\n\nIch bin unglaublich dankbar für diese positive und stärkende Geburtserfahrung und würde mich jederzeit wieder bewusst für das Marienhospital und dieses wunderbare, kompetente Team entscheiden.",
-      "date": "vor 10 Monaten",
-      "publishTime": "2026-02-10T12:31:30.238898567Z",
-      "i18n": {
-        "en": {
-          "text": "I would like to express my heartfelt gratitude for the wonderful care I received during my birth at Marienhospital Bonn.\n\nDuring the night, I was cared for by Dr. Wille and midwife Susi, and in the morning, Dr. Becher, Dr. Abutbina, and midwife Jill took over – and I felt I was in the best hands at all times.\n\nMy birth experience was empowering, empowering, and deeply respectful. My wishes and preferences were always paramount; I was taken seriously and involved in the process. I would particularly like to emphasize that I was never left alone at inappropriate times and that time was always taken – including time to discuss my birth plan in detail.\n\nA very special thank you goes to midwife Jill. She supported the natural birth process with great calm, competence, and trust, without intervening prematurely. With her, I always felt seen, safe, and completely at ease. Her loving and encouraging words carried me through the birth and gave me so much strength – a true girl's girl in the very best sense.\n\n\nI would especially like to emphasize that I was never left alone at inappropriate times and that time was always taken – also to discuss my birth plan in detail. I am incredibly grateful for this positive and empowering birth experience and would consciously choose Marienhospital and this wonderful, competent team again at any time.",
-          "date": "10 months ago"
-        },
-        "tr": {
-          "text": "Marienhospital Bonn'da doğum sırasında aldığım harika bakım için yürekten teşekkürlerimi sunmak istiyorum.\n\nGece boyunca Dr. Wille ve ebe Susi, sabah ise Dr. Becher, Dr. Abutbina ve ebe Jill bana baktılar ve her zaman en iyi ellerde olduğumu hissettim.\n\nDoğum deneyimim güçlendirici, destekleyici ve son derece saygılıydı. İsteklerim ve tercihlerim her zaman en önemliydi; ciddiye alındım ve sürece dahil edildim. Özellikle, uygunsuz zamanlarda asla yalnız bırakılmadığımı ve her zaman zaman ayrıldığını, doğum planımı ayrıntılı olarak görüşmek için zaman ayrıldığını vurgulamak istiyorum.\n\nEbe Jill'e çok özel bir teşekkür borçluyum. Doğal doğum sürecini büyük bir sakinlik, yetkinlik ve güvenle, erken müdahale etmeden destekledi. Onunla her zaman görüldüğümü, güvende olduğumu ve tamamen rahat hissettiğimi hissettim. Sevgi dolu ve cesaretlendirici sözleri beni doğum boyunca taşıdı ve bana çok fazla güç verdi – en iyi anlamda gerçek bir kız arkadaşıydı.\n\nÖzellikle şunu vurgulamak isterim ki, uygunsuz zamanlarda asla yalnız bırakılmadım ve her zaman bana zaman ayrıldı; doğum planımı da detaylı bir şekilde görüştük. Bu olumlu ve güçlendirici doğum deneyimi için son derece minnettarım ve Marienhospital'ı ve bu harika, yetkin ekibi her zaman tekrar tercih ederim.",
-          "date": "10 ay önce"
-        },
-        "ar": {
-          "text": "أودّ أن أعرب عن خالص امتناني للرعاية الرائعة التي تلقيتها أثناء ولادتي في مستشفى ماريين في بون.\n\nخلال الليل، تولّى الدكتور ويلي والقابلة سوزي رعايتي، وفي الصباح، تولّى الدكتور بيشر والدكتور أبوتبينا والقابلة جيل الأمر، وشعرتُ طوال الوقت أنني بين أيدٍ أمينة.\n\nكانت تجربة ولادتي مُلهمة ومُحفّزة، وغاية في الاحترام. كانت رغباتي وتفضيلاتي دائمًا في المقام الأول؛ أُخذت على محمل الجدّ وأُشركت في العملية. أودّ أن أؤكد بشكل خاص على أنني لم أُترك وحدي في أوقات غير مناسبة، وأن الوقت كان يُخصّص لي دائمًا، بما في ذلك الوقت لمناقشة خطة ولادتي بالتفصيل.\n\nشكر خاص جدًا للقابلة جيل. لقد دعمت عملية الولادة الطبيعية بهدوء وكفاءة وثقة كبيرين، دون أي تدخل مُبكر. معها، شعرتُ دائمًا بالاهتمام والأمان والراحة التامة. كلماتُها المُحبة والمُشجّعة ساندتني خلال الولادة ومنحتني الكثير من القوة - لقد كنتُ فتاةً بكل معنى الكلمة.\n\nأودّ أن أؤكد بشكل خاص على أنني لم أُترك وحدي في أوقات غير مناسبة، وأن الوقت كان يُخصّص لي دائمًا، بما في ذلك لمناقشة خطة ولادتي بالتفصيل. أنا ممتنة للغاية لهذه التجربة الإيجابية والملهمة، وسأختار مستشفى ماريين وفريقه الرائع والمؤهل بكل ثقة مرة أخرى في أي وقت.",
-          "date": "قبل 10 أشهر"
-        },
-        "ru": {
-          "text": "Я хотела бы выразить свою сердечную благодарность за чудесный уход, который я получила во время родов в Мариенгоспитале Бонна.\n\nНочью за мной ухаживали доктор Вилле и акушерка Сузи, а утром за мной взяли на себя доктор Бехер, доктор Абутбина и акушерка Джилл – и я всегда чувствовала себя в самых лучших руках.\n\nМои роды были вдохновляющими, вселяющими уверенность и глубоко уважительными. Мои пожелания и предпочтения всегда были на первом месте; ко мне относились серьезно и вовлекали в процесс. Я хотела бы особо подчеркнуть, что меня никогда не оставляли одну в неподходящее время, и что всегда уделялось достаточно времени – в том числе и для подробного обсуждения моего плана родов.\n\nОсобая благодарность акушерке Джилл. Она поддерживала естественный процесс родов с большим спокойствием, компетентностью и доверием, не вмешиваясь преждевременно. С ней я всегда чувствовала, что меня видят, что я в безопасности и что я совершенно спокойна. Ее любящие и ободряющие слова помогли мне пережить роды и дали мне столько сил – настоящая подруга в самом лучшем смысле этого слова.\n\nОсобенно хочу подчеркнуть, что меня никогда не оставляли одну в неподходящее время, и что всегда уделялось достаточно времени – в том числе и для подробного обсуждения моего плана родов. Я невероятно благодарна за этот позитивный и вдохновляющий опыт родов и с удовольствием снова выберу Мариенхоспиталь и эту замечательную, компетентную команду в любое время.",
-          "date": "10 месяцев назад"
-        },
-        "pl": {
-          "text": "Chciałabym wyrazić moją szczerą wdzięczność za wspaniałą opiekę, jaką otrzymałam podczas porodu w Marienhospital Bonn.\n\nW nocy opiekowali się mną dr Wille i położna Susi, a rano dr Becher, dr Abutbina i położna Jill – i przez cały czas czułam, że jestem w najlepszych rękach.\n\nMój poród był dla mnie inspirującym, dającym siłę i pełnym szacunku doświadczeniem. Moje życzenia i preferencje były zawsze najważniejsze; traktowano mnie poważnie i angażowano w cały proces. Chciałabym szczególnie podkreślić, że nigdy nie zostałam sama w nieodpowiednich momentach i że zawsze poświęcono mi czas – w tym czas na szczegółowe omówienie mojego planu porodu.\n\nSzczególne podziękowania należą się położnej Jill. Wspierała naturalny poród z ogromnym spokojem, kompetencją i zaufaniem, nie interweniując przedwcześnie. Przy niej zawsze czułam się zauważona, bezpieczna i całkowicie spokojna. Jej pełne miłości i wsparcia słowa pomogły mi przejść przez poród i dały mi mnóstwo siły – prawdziwą dziewczynkę w najlepszym tego słowa znaczeniu.\n\nChciałabym szczególnie podkreślić, że nigdy nie zostałam sama w nieodpowiednich momentach i że zawsze znalazł się czas – również na szczegółowe omówienie mojego planu porodu. Jestem niezmiernie wdzięczna za to pozytywne i inspirujące doświadczenie porodu i świadomie wybrałabym Marienhospital i ten wspaniały, kompetentny zespół ponownie w każdej chwili.",
-          "date": "10 miesięcy temu"
-        },
-        "fr": {
-          "text": "Je tiens à exprimer ma profonde gratitude pour les soins exceptionnels que j'ai reçus lors de mon accouchement à l'hôpital Marienhospital de Bonn.\n\nDurant la nuit, j'ai été prise en charge par le Dr Wille et la sage-femme Susi, puis le lendemain matin, le Dr Becher, le Dr Abutbina et la sage-femme Jill ont pris le relais. Je me suis sentie entre de très bonnes mains à chaque instant.\n\nMon accouchement a été une expérience enrichissante et empreinte de respect. Mes souhaits et mes préférences ont toujours été au cœur des préoccupations ; j'ai été prise au sérieux et pleinement impliquée dans le processus. Je tiens particulièrement à souligner que je n'ai jamais été laissée seule à des moments inopportuns et que l'on a toujours pris le temps nécessaire, notamment pour discuter en détail de mon projet de naissance.\n\nUn merci tout particulier à la sage-femme Jill. Elle a accompagné l'accouchement naturel avec un grand calme, une grande compétence et une grande confiance, sans intervenir prématurément. Grâce à elle, je me suis toujours sentie écoutée, en sécurité et parfaitement détendue. Ses paroles bienveillantes et encourageantes m'ont soutenue tout au long de l'accouchement et m'ont donné une force immense. J'ai été d'un soutien indéfectible.\n\nJe tiens à souligner tout particulièrement que je n'ai jamais été laissée seule à des moments inopportuns et que l'on a toujours pris le temps nécessaire, notamment pour discuter en détail de mon projet de naissance. Je suis infiniment reconnaissante pour cette expérience d'accouchement positive et enrichissante, et je choisirais sans hésiter l'hôpital Marien et cette équipe formidable et compétente à nouveau.",
-          "date": "il y a 10 mois"
-        },
-        "es": {
-          "text": "Quiero expresar mi más sincero agradecimiento por la maravillosa atención que recibí durante mi parto en el Hospital Marien de Bonn.\n\nDurante la noche, me atendieron el Dr. Wille y la matrona Susi, y por la mañana, el Dr. Becher, la Dra. Abutbina y la matrona Jill se hicieron cargo, y en todo momento me sentí en las mejores manos.\n\nMi experiencia de parto fue empoderadora, empoderadora y profundamente respetuosa. Mis deseos y preferencias siempre fueron primordiales; me tomaron en serio y participé activamente en el proceso. Me gustaría destacar especialmente que nunca me dejaron sola en momentos inapropiados y que siempre se me dedicó el tiempo necesario, incluyendo tiempo para hablar en detalle sobre mi plan de parto.\n\nUn agradecimiento muy especial a la matrona Jill. Apoyó el proceso de parto natural con gran calma, competencia y confianza, sin intervenir prematuramente. Con ella, siempre me sentí vista, segura y completamente tranquila. Sus palabras cariñosas y alentadoras me acompañaron durante el parto y me dieron muchísima fuerza; una verdadera mujer fuerte en el mejor sentido de la palabra.\n\nMe gustaría destacar especialmente que nunca me dejaron sola en momentos inapropiados y que siempre se me dedicó tiempo, incluso para hablar en detalle sobre mi plan de parto. Estoy inmensamente agradecida por esta experiencia de parto tan positiva y empoderadora, y sin duda volvería a elegir Marienhospital y a este maravilloso y competente equipo en cualquier momento.",
-          "date": "Hace 10 meses"
-        }
-      }
     }
   ],
   "overallRating": 5,
   "totalReviews": 18,
-  "generatedAt": "2026-12-27T09:55:56.284Z"
+  "generatedAt": "2026-12-28T10:58:56.468Z"
 }
