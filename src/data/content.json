@@ -433,36 +433,36 @@
       "name": "Sebastian Wald",
       "rating": 5,
       "text": "Unsere beiden Kinder wurden dort geboren. Wir sind durchweg sehr zufrieden mit der Betreuung durch die Hebammen. Insgesamt super und unkompliziert.",
-      "date": "in der letzten Woche",
+      "date": "vor einer Woche",
       "publishTime": "2026-12-24T09:53:32.045309793Z",
       "i18n": {
         "en": {
           "text": "Both our children were born there. We are consistently very satisfied with the care provided by the midwives. Overall, it was excellent and uncomplicated.",
-          "date": "in the last week"
+          "date": "a week ago"
         },
         "tr": {
           "text": "İki çocuğumuz da orada doğdu. Ebelerin sağladığı bakımdan sürekli olarak çok memnunuz. Genel olarak, her şey mükemmel ve sorunsuzdu.",
-          "date": "geçen hafta içinde"
+          "date": "bir hafta önce"
         },
         "ar": {
           "text": "وُلد طفلانا هناك. ونحن راضون تماماً عن الرعاية التي تقدمها القابلات. وبشكل عام، كانت تجربة ممتازة وسلسة.",
-          "date": "خلال الأسبوع الماضي"
+          "date": "قبل أسبوع"
         },
         "ru": {
           "text": "Оба наших ребенка родились там. Мы неизменно очень довольны уходом, который оказывали акушерки. В целом, все было отлично и без осложнений.",
-          "date": "меньше недели назад"
+          "date": "неделю назад"
         },
         "pl": {
           "text": "Oboje naszych dzieci urodziło się właśnie tam. Jesteśmy niezmiennie bardzo zadowoleni z opieki położnych. Ogólnie rzecz biorąc, wszystko przebiegło znakomicie i bez komplikacji.",
-          "date": "w ostatnim tygodniu"
+          "date": "tydzień temu"
         },
         "fr": {
           "text": "Nos deux enfants sont nés là-bas. Nous sommes toujours très satisfaits des soins prodigués par les sages-femmes. Dans l'ensemble, tout s'est très bien passé et sans complications.",
-          "date": "il y a moins d'une semaine"
+          "date": "il y a une semaine"
         },
         "es": {
           "text": "Nuestros dos hijos nacieron allí. Siempre hemos estado muy satisfechos con la atención brindada por las matronas. En general, fue una experiencia excelente y sin complicaciones.",
-          "date": "en la última semana"
+          "date": "Hace una semana"
         }
       }
     },
@@ -506,5 +506,5 @@
   ],
   "overallRating": 5,
   "totalReviews": 18,
-  "generatedAt": "2026-12-30T10:25:39.742Z"
+  "generatedAt": "2026-12-31T10:23:03.920Z"
 }
