@@ -396,36 +396,36 @@
       "name": "Eda Ue",
       "rating": 5,
       "text": "Ich habe mich bei den Hebammen im Marienhospital Bonn sehr wohlgefühlt und durfte dort eine VBAC erleben – ein unbeschreibliches Gefühl. Zu jeder Zeit habe ich mich sicher, ernst genommen und verstanden gefühlt. Vielen Dank für diese wunderbare Begleitung!",
-      "date": "in der letzten Woche",
+      "date": "vor einer Woche",
       "publishTime": "2026-12-25T00:16:29.247549121Z",
       "i18n": {
         "en": {
           "text": "I felt very comfortable with the midwives at Marienhospital Bonn and was able to experience a VBAC there – an indescribable feeling. At all times, I felt safe, taken seriously, and understood. Thank you so much for this wonderful support!",
-          "date": "in the last week"
+          "date": "a week ago"
         },
         "tr": {
           "text": "Marienhospital Bonn'daki ebelerle kendimi çok rahat hissettim ve orada normal doğum sonrası vajinal doğumu (VBAC) deneyimleme fırsatı buldum – tarif edilemez bir duygu. Her zaman kendimi güvende, ciddiye alındığımı ve anlaşıldığımı hissettim. Bu harika destek için çok teşekkür ederim!",
-          "date": "geçen hafta içinde"
+          "date": "bir hafta önce"
         },
         "ar": {
           "text": "شعرتُ براحةٍ كبيرة مع القابلات في مستشفى ماريين في بون، وتمكنتُ من تجربة الولادة الطبيعية بعد القيصرية هناك - شعورٌ لا يُوصف. طوال الوقت، شعرتُ بالأمان، وأنني أُؤخذ على محمل الجد، وأنني مفهومة. شكرًا جزيلًا لكم على هذا الدعم الرائع!",
-          "date": "خلال الأسبوع الماضي"
+          "date": "قبل أسبوع"
         },
         "ru": {
           "text": "Я чувствовала себя очень комфортно с акушерками в Мариенхоспитале Бонна и смогла там родить естественным путем после кесарева сечения – это неописуемое чувство. На протяжении всего процесса я чувствовала себя в безопасности, ко мне относились серьезно и меня понимали. Огромное спасибо за эту замечательную поддержку!",
-          "date": "меньше недели назад"
+          "date": "неделю назад"
         },
         "pl": {
           "text": "Czułam się bardzo komfortowo z położnymi w Marienhospital Bonn i mogłam tam doświadczyć porodu naturalnego po cięciu cesarskim – to było nie do opisania. Przez cały czas czułam się bezpiecznie, traktowana poważnie i rozumiana. Bardzo dziękuję za to wspaniałe wsparcie!",
-          "date": "w ostatnim tygodniu"
+          "date": "tydzień temu"
         },
         "fr": {
           "text": "Je me suis sentie très à l'aise avec les sages-femmes de l'hôpital Marienhospital de Bonn et j'ai pu y vivre un accouchement par voie basse après césarienne – une expérience indescriptible. À chaque instant, je me suis sentie en sécurité, prise au sérieux et comprise. Un immense merci pour ce soutien exceptionnel !",
-          "date": "il y a moins d'une semaine"
+          "date": "il y a une semaine"
         },
         "es": {
           "text": "Me sentí muy a gusto con las matronas del Marienhospital Bonn y pude tener un parto vaginal después de una cesárea allí; una sensación indescriptible. En todo momento me sentí segura, tomada en serio y comprendida. ¡Muchísimas gracias por este maravilloso apoyo!",
-          "date": "en la última semana"
+          "date": "Hace una semana"
         }
       }
     },
@@ -506,5 +506,5 @@
   ],
   "overallRating": 5,
   "totalReviews": 18,
-  "generatedAt": "2026-12-31T10:23:03.920Z"
+  "generatedAt": "2027-01-01T10:48:34.287Z"
 }
